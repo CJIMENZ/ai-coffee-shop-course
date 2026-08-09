@@ -1,0 +1,28 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Film, Play, TerminalSquare } from "lucide-react";
+import type { CourseModule } from "@/lib/course-manifest";
+import { courseParts } from "@/lib/course-manifest";
+import styles from "./learn.module.css";
+
+type PublishedVideo = { videoUrl: string; youtubeVideoId: string; publishedAt?: string };
+function isYouTube(url:string){return url.includes("youtube.com")||url.includes("youtu.be")}
+function youtubeEmbed(url:string){try{const parsed=new URL(url);const id=parsed.hostname.includes("youtu.be")?parsed.pathname.replace("/",""):parsed.searchParams.get("v");return id?`https://www.youtube.com/embed/${id}`:url}catch{return url}}
+function VideoStage({module}:{module:CourseModule}){if(module.videoUrl&&isYouTube(module.videoUrl))return <div className={styles.videoFrame}><iframe src={youtubeEmbed(module.videoUrl)} title={`${module.number} ${module.title}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div>;if(module.videoUrl)return <div className={styles.videoFrame}><video controls preload="metadata" src={module.videoUrl}/></div>;return <div className={styles.videoPlaceholder}><div className={styles.playOrb}><Play size={28} fill="currentColor"/></div><div><span className={styles.readyBadge}><CheckCircle2 size={14}/> Remotion source ready</span><h3>Lesson video is built and queued for cloud publishing.</h3><p>The Remotion source and narration are complete. When the cloud publisher returns a YouTube ID, this player updates automatically.</p></div></div>}
+export default function LearnCourse({modules}:{modules:CourseModule[]}){
+ const [activeId,setActiveId]=useState(modules[0]?.id??"module-00"); const [published,setPublished]=useState<Record<string,PublishedVideo>>({});
+ useEffect(()=>{fetch("/api/course/public",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>d?.videos&&setPublished(d.videos)).catch(()=>{})},[]);
+ const effectiveModules=useMemo(()=>modules.map(m=>published[m.number]?{...m,videoUrl:published[m.number].videoUrl,status:"published" as const}:m),[modules,published]);
+ useEffect(()=>{const hash=window.location.hash.replace("#","");if(hash&&effectiveModules.some(i=>i.id===hash))setActiveId(hash)},[effectiveModules]);
+ const activeIndex=Math.max(0,effectiveModules.findIndex(i=>i.id===activeId)); const active=effectiveModules[activeIndex];
+ const grouped=useMemo(()=>courseParts.map(part=>({part,modules:effectiveModules.filter(i=>i.part===part)})),[effectiveModules]);
+ const select=(id:string)=>{setActiveId(id);window.history.replaceState(null,"",`#${id}`);window.scrollTo({top:0,behavior:"smooth"})}; if(!active)return null;
+ const previous=activeIndex>0?effectiveModules[activeIndex-1]:null; const next=activeIndex<effectiveModules.length-1?effectiveModules[activeIndex+1]:null;
+ return <div className={styles.courseShell}>
+  <section className={styles.hero}><div className={styles.eyebrow}>From AI user → AI builder</div><h1>Everything in one <span>learning path.</span></h1><p>Fourteen modules. One page. Watch the lesson, understand the idea, then use it to build something.</p><div className={styles.heroMeta}><span><Film size={16}/> 14 video projects</span><span><TerminalSquare size={16}/> Hands-on by design</span><span><CheckCircle2 size={16}/> Source-backed curriculum</span></div></section>
+  <div className={styles.courseLayout}><aside className={styles.sidebar}><div className={styles.sidebarTop}><span>Course</span><strong>{String(activeIndex+1).padStart(2,"0")} / {effectiveModules.length}</strong></div>{grouped.map(({part,modules:partModules})=><div className={styles.part} key={part}><div className={styles.partLabel}>{part}</div>{partModules.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} className={`${styles.moduleButton} ${item.id===active.id?styles.activeButton:""}`}><span>{item.number}</span><strong>{item.shortTitle}</strong></button>)}</div>)}</aside>
+  <section className={styles.lesson} id={active.id}><div className={styles.lessonHead}><div><div className={styles.lessonKicker}>Module {active.number} · {active.part}</div><h2>{active.title}</h2></div><span className={styles.sourceBadge}><CheckCircle2 size={14}/> {active.videoUrl?"Published on YouTube":"Video source complete"}</span></div><VideoStage module={active}/><div className={styles.lessonGrid}><article className={styles.aboutCard}><span>What this module does</span><p>{active.description}</p></article><article className={styles.sourceCard}><span>Canonical video source</span><code>{active.sourcePath}</code><code>{active.compositionId}</code><small>{active.durationLabel?`Current cut: ${active.durationLabel}`:"Remotion composition ready"}</small></article></div><div className={styles.lessonNav}><button type="button" disabled={!previous} onClick={()=>previous&&select(previous.id)}><ArrowLeft size={16}/><span>{previous?`${previous.number} · ${previous.shortTitle}`:"Start"}</span></button><button type="button" disabled={!next} onClick={()=>next&&select(next.id)}><span>{next?`${next.number} · ${next.shortTitle}`:"Course complete"}</span><ArrowRight size={16}/></button></div></section></div>
+  <section className={styles.allModules}><div className={styles.sectionHead}><div className={styles.eyebrow}>All modules</div><h2>The complete path</h2></div><div className={styles.moduleGrid}>{effectiveModules.map(item=><button type="button" onClick={()=>select(item.id)} key={item.id}><span className={styles.gridNumber}>{item.number}</span><div><small>{item.part}{item.videoUrl?" · Published":""}</small><strong>{item.title}</strong><p>{item.description}</p></div></button>)}</div></section>
+ </div>
+}
