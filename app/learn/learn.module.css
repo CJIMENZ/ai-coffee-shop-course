@@ -8,21 +8,24 @@
 }
 
 .courseShell {
-  width: min(1220px, calc(100% - 32px));
+  width: min(1240px, calc(100% - 32px));
   margin: 0 auto;
   padding-bottom: 88px;
 }
 
 .hero {
-  max-width: 900px;
+  max-width: 940px;
   padding: 70px 0 62px;
 }
 
 .eyebrow,
 .lessonKicker,
 .partLabel,
-.aboutCard > span,
-.sourceCard > span {
+.sectionLabel,
+.readingLabel,
+.tryHeader > span,
+.promptCard > span,
+.takeaway > span {
   color: #f5c84c;
   font-size: 0.74rem;
   font-weight: 850;
@@ -42,22 +45,26 @@
 }
 
 .hero > p {
-  max-width: 760px;
+  max-width: 790px;
   color: #bcae93;
-  font-size: 1.06rem;
-  line-height: 1.7;
+  font-size: 1.08rem;
+  line-height: 1.72;
 }
 
-.heroMeta {
+.heroMeta,
+.lessonMeta {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.heroMeta {
   margin-top: 26px;
 }
 
 .heroMeta span,
-.readyBadge,
-.sourceBadge {
+.lessonMeta span,
+.lessonPill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -163,7 +170,7 @@
 
 .lesson {
   min-width: 0;
-  padding: 26px;
+  padding: 28px;
   border-radius: 24px;
   border: 1px solid rgba(245, 200, 76, 0.15);
   background: linear-gradient(145deg, rgba(255, 248, 220, 0.055), rgba(255, 248, 220, 0.018));
@@ -171,24 +178,20 @@
 }
 
 .lessonHead {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 22px;
   margin-bottom: 22px;
 }
 
 .lessonHead h2 {
-  max-width: 760px;
-  margin: 9px 0 0;
+  max-width: 820px;
+  margin: 9px 0 16px;
   font-size: clamp(2rem, 5vw, 4.1rem);
   line-height: 0.98;
   letter-spacing: -0.055em;
 }
 
-.sourceBadge {
-  flex: 0 0 auto;
-  color: #b8d39e;
+.lessonMeta span {
+  color: #a99c84;
+  padding: 7px 10px;
 }
 
 .videoFrame,
@@ -223,8 +226,8 @@
   background-size: auto, 58px 58px, 58px 58px, auto;
 }
 
-.videoPlaceholder > div:last-child {
-  max-width: 600px;
+.videoPlaceholder > div {
+  max-width: 610px;
 }
 
 .playOrb {
@@ -250,53 +253,265 @@
   line-height: 1.62;
 }
 
-.lessonGrid {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 13px;
-  margin-top: 14px;
+.readingIntro {
+  margin: 34px 0 18px;
+  padding: 26px 0 8px;
+  border-top: 1px solid rgba(245, 200, 76, 0.12);
 }
 
-.aboutCard,
-.sourceCard {
-  min-height: 156px;
-  padding: 20px;
-  border-radius: 16px;
+.readingLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.readingIntro > p {
+  max-width: 820px;
+  margin: 14px 0 0;
+  color: #d4c6aa;
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  line-height: 1.75;
+}
+
+.outcomes {
+  margin: 24px 0 42px;
+  padding: 22px;
   border: 1px solid rgba(245, 200, 76, 0.12);
+  border-radius: 17px;
   background: rgba(255, 248, 220, 0.025);
 }
 
-.aboutCard p {
-  margin: 14px 0 0;
+.sectionLabel {
+  margin-bottom: 15px;
+  color: #a99877;
+}
+
+.outcomeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.outcomeGrid > div {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  color: #c4b699;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.outcomeGrid svg {
+  margin-top: 2px;
+  color: #f5c84c;
+}
+
+.lessonBody {
+  max-width: 900px;
+}
+
+.textSection {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 18px;
+  padding: 36px 0;
+  border-top: 1px solid rgba(245, 200, 76, 0.1);
+}
+
+.sectionNumber {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #f5c84c;
+  background: rgba(245, 200, 76, 0.065);
+  border: 1px solid rgba(245, 200, 76, 0.12);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.textSection h3 {
+  margin: 2px 0 16px;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  letter-spacing: -0.03em;
+}
+
+.textSection p {
+  margin: 0 0 16px;
+  color: #b9aa8f;
+  font-size: 0.98rem;
+  line-height: 1.78;
+}
+
+.textSection ul {
+  margin: 18px 0 4px;
+  padding-left: 22px;
+  color: #c7b99d;
+}
+
+.textSection li {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.tryIt {
+  margin-top: 42px;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid rgba(245, 200, 76, 0.24);
+  background:
+    radial-gradient(620px 360px at 100% 0%, rgba(245, 200, 76, 0.09), transparent 68%),
+    rgba(245, 200, 76, 0.035);
+}
+
+.tryHeader {
+  max-width: 760px;
+}
+
+.tryHeader h3 {
+  margin: 10px 0 10px;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  letter-spacing: -0.045em;
+}
+
+.tryHeader p {
+  margin: 0;
+  color: #b9aa8f;
+  line-height: 1.7;
+}
+
+.steps {
+  margin-top: 26px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(245, 200, 76, 0.11);
+}
+
+.stepNumber {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #171005;
+  background: #f5c84c;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.stepContent h4 {
+  margin: 4px 0 8px;
+  font-size: 1.08rem;
+}
+
+.stepContent > p {
+  margin: 0;
   color: #b9aa8f;
   line-height: 1.66;
 }
 
-.sourceCard {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-}
-
-.sourceCard code {
-  display: block;
+.stepContent pre {
   overflow-x: auto;
-  color: #d7c9aa;
-  font-size: 0.72rem;
-  background: rgba(0, 0, 0, 0.28);
-  border-radius: 8px;
-  padding: 8px;
+  margin: 15px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: #f4e6c8;
+  background: #080705;
+  border: 1px solid rgba(245, 200, 76, 0.13);
+  font-size: 0.82rem;
+  line-height: 1.6;
 }
 
-.sourceCard small {
-  color: #7e735f;
+.stepImage {
+  overflow: hidden;
+  margin: 18px 0 0;
+  border-radius: 15px;
+  border: 1px solid rgba(245, 200, 76, 0.16);
+  background: #080705;
+}
+
+.stepImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stepImage figcaption {
+  padding: 10px 13px;
+  color: #8f816b;
+  font-size: 0.78rem;
+}
+
+.promptCard,
+.successCard {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(245, 200, 76, 0.12);
+}
+
+.promptCard p {
+  margin: 10px 0 0;
+  color: #ddd0b6;
+  line-height: 1.68;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+}
+
+.successCard {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  color: #d5c8ac;
+}
+
+.successCard svg {
+  color: #f5c84c;
+}
+
+.successCard strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.successCard p {
+  margin: 0;
+  color: #a99b82;
+  line-height: 1.6;
+}
+
+.takeaway {
+  margin-top: 24px;
+  padding: 28px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, rgba(245, 200, 76, 0.09), rgba(245, 200, 76, 0.025));
+  border: 1px solid rgba(245, 200, 76, 0.14);
+}
+
+.takeaway blockquote {
+  max-width: 780px;
+  margin: 12px 0 0;
+  color: #f2e5c8;
+  font-size: clamp(1.18rem, 2.8vw, 1.7rem);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
 }
 
 .lessonNav {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(245, 200, 76, 0.1);
 }
 
 .lessonNav button {
@@ -417,15 +632,11 @@
   .moduleButton strong {
     display: none;
   }
-
-  .lessonGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 680px) {
   .courseShell {
-    width: min(100% - 20px, 1220px);
+    width: min(100% - 20px, 1240px);
   }
 
   .hero {
@@ -437,25 +648,37 @@
     border-radius: 18px;
   }
 
-  .lessonHead {
-    display: block;
-  }
-
-  .sourceBadge {
-    margin-top: 15px;
-  }
-
   .videoPlaceholder {
     aspect-ratio: auto;
-    min-height: 360px;
+    min-height: 340px;
     padding: 24px 18px;
+  }
+
+  .outcomeGrid,
+  .moduleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .textSection {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sectionNumber {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tryIt {
+    padding: 20px 16px;
+  }
+
+  .step {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .lessonNav button span {
     display: none;
-  }
-
-  .moduleGrid {
-    grid-template-columns: 1fr;
   }
 }
