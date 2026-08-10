@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -44,6 +44,13 @@ function youtubeEmbed(url: string) {
   }
 }
 
+function addCopyControls(html: string) {
+  return html.replace(
+    /<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/gi,
+    (quote) => `<div data-copy-wrap="true">${quote}<button type="button" data-copy-prompt="true" aria-label="Copy this prompt">Copy</button></div>`,
+  );
+}
+
 function VideoStage({ module }: { module: CourseModule }) {
   if (module.videoUrl && isYouTube(module.videoUrl)) {
     return (
@@ -79,8 +86,33 @@ function VideoStage({ module }: { module: CourseModule }) {
 }
 
 function RichLessonCards({ cards }: { cards: RichCourseCard[] }) {
+  const handleCopy = async (event: MouseEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement;
+    const button = target.closest<HTMLButtonElement>("[data-copy-prompt]");
+    if (!button) return;
+
+    const quote = button.parentElement?.querySelector("blockquote");
+    const rawText = quote?.textContent?.trim();
+    if (!rawText) return;
+
+    const text = rawText
+      .replace(/^[“\"]\s*/, "")
+      .replace(/\s*[”\"]$/, "")
+      .trim();
+
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied ✓";
+      window.setTimeout(() => {
+        button.textContent = "Copy";
+      }, 1800);
+    } catch {
+      button.textContent = "Select + copy";
+    }
+  };
+
   return (
-    <div className={richStyles.richLesson}>
+    <div className={richStyles.richLesson} onClick={handleCopy}>
       {cards.map((card, index) => {
         const kindClass = richStyles[`richCard_${card.kind}` as keyof typeof richStyles] ?? "";
         return (
@@ -89,7 +121,10 @@ function RichLessonCards({ cards }: { cards: RichCourseCard[] }) {
             className={`${richStyles.richCard} ${kindClass}`}
           >
             {card.title && <h3>{card.title}</h3>}
-            <div className={richStyles.richHtml} dangerouslySetInnerHTML={{ __html: card.html }} />
+            <div
+              className={richStyles.richHtml}
+              dangerouslySetInnerHTML={{ __html: addCopyControls(card.html) }}
+            />
           </section>
         );
       })}

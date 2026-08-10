@@ -153,6 +153,38 @@
   margin-bottom: 0;
 }
 
+.richHtml [data-copy-wrap] {
+  position: relative;
+  margin: 20px 0;
+}
+
+.richHtml [data-copy-wrap] blockquote {
+  margin: 0;
+  padding-top: 50px;
+}
+
+.richHtml [data-copy-prompt] {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  padding: 6px 10px;
+  border: 1px solid rgba(245, 200, 76, 0.14);
+  border-radius: 999px;
+  color: #f0dfb9;
+  background: rgba(245, 200, 76, 0.08);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 850;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.richHtml [data-copy-prompt]:hover {
+  background: rgba(245, 200, 76, 0.13);
+  border-color: rgba(245, 200, 76, 0.24);
+}
+
 .richHtml code {
   color: #f3dfb6;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Check, ChevronLeft, ChevronRight, Copy, RotateCcw } from "lucide-react";
 import styles from "./AiStarterQuiz.module.css";
 
 type ProviderId = "chatgpt" | "claude" | "gemini" | "grok";
@@ -11,6 +12,8 @@ type Provider = {
   id: ProviderId;
   name: string;
   url: string;
+  iconUrl: string;
+  fallback: string;
   bestFor: string;
   note: string;
 };
@@ -20,20 +23,26 @@ const providers: Provider[] = [
     id: "chatgpt",
     name: "ChatGPT",
     url: "https://chatgpt.com/",
+    iconUrl: "https://chatgpt.com/favicon.ico",
+    fallback: "C",
     bestFor: "A balanced first AI for learning, everyday questions, files, voice, and general building.",
-    note: "A strong default if you are not already pulled toward another ecosystem.",
+    note: "A strong default if you want a broad, general-purpose starting point.",
   },
   {
     id: "claude",
     name: "Claude",
     url: "https://claude.ai/",
+    iconUrl: "https://claude.ai/favicon.ico",
+    fallback: "C",
     bestFor: "Long explanations, writing, reasoning through documents, and learning while you build.",
-    note: "Many examples in this course use Claude, but the method works with any of these assistants.",
+    note: "A strong fit if you like thoughtful, longer-form collaboration and explanation.",
   },
   {
     id: "gemini",
     name: "Gemini",
     url: "https://gemini.google.com/",
+    iconUrl: "https://gemini.google.com/favicon.ico",
+    fallback: "G",
     bestFor: "People who already live in Google products and want their AI experience close to that ecosystem.",
     note: "A natural starting point when Gmail, Drive, Docs, and other Google tools are already your home base.",
   },
@@ -41,8 +50,10 @@ const providers: Provider[] = [
     id: "grok",
     name: "Grok",
     url: "https://grok.com/",
+    iconUrl: "https://grok.com/favicon.ico",
+    fallback: "G",
     bestFor: "People especially interested in current internet conversation, trends, and the X ecosystem.",
-    note: "Included so the chooser is not pretending the other major option does not exist; the course does not require a Grok account.",
+    note: "A natural fit when live web context and the X ecosystem matter most to you.",
   },
 ];
 
@@ -78,15 +89,18 @@ const questions: Question[] = [
     ],
   },
   {
-    id: "course",
-    prompt: "How closely do you want to follow the course examples?",
+    id: "priority",
+    prompt: "Which starting experience sounds most like you?",
     answers: [
-      { label: "Very closely — fewer translations while I am learning", scores: { claude: 4 } },
-      { label: "I am comfortable translating the same idea between tools", scores: { chatgpt: 2, gemini: 2, grok: 1, claude: 1 } },
-      { label: "I already use one of these — I mainly want to keep using it", scores: {} },
+      { label: "Give me one flexible assistant that can grow into lots of different jobs", scores: { chatgpt: 4, claude: 1 } },
+      { label: "Give me a focused workspace for deeper back-and-forth thinking", scores: { claude: 4, chatgpt: 1 } },
+      { label: "Meet me close to the Google tools and services I already use", scores: { gemini: 4 } },
+      { label: "Keep me close to what is happening online and on X right now", scores: { grok: 4 } },
     ],
   },
 ];
+
+const starterPrompt = `I am brand new to using AI as a serious tool. Ask me one question at a time about what I do, what I already know, what I want to learn or build, and how I like to learn. When you understand me, build a practical learning path and give me only the first three things to do.`;
 
 function scoreQuiz(answers: Record<string, number>) {
   const scores: Record<ProviderId, number> = { chatgpt: 0, claude: 0, gemini: 0, grok: 0 };
@@ -101,12 +115,51 @@ function scoreQuiz(answers: Record<string, number>) {
     .sort((a, b) => b.score - a.score);
 }
 
+function ProviderMark({ provider }: { provider: Provider }) {
+  return (
+    <span className={styles.providerLogo} aria-hidden="true">
+      <span>{provider.fallback}</span>
+      <img src={provider.iconUrl} alt="" loading="lazy" />
+    </span>
+  );
+}
+
 export default function AiStarterQuiz() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+  const [copied, setCopied] = useState(false);
   const ranked = useMemo(() => scoreQuiz(answers), [answers]);
-  const complete = questions.every((question) => answers[question.id] !== undefined);
   const winner = ranked[0];
   const runnerUp = ranked[1];
+  const question = questions[questionIndex];
+  const selectedAnswer = answers[question.id];
+  const progress = showResult ? 100 : ((questionIndex + 1) / questions.length) * 100;
+
+  const continueQuiz = () => {
+    if (selectedAnswer === undefined) return;
+    if (questionIndex === questions.length - 1) {
+      setShowResult(true);
+      return;
+    }
+    setQuestionIndex((current) => current + 1);
+  };
+
+  const restartQuiz = () => {
+    setAnswers({});
+    setQuestionIndex(0);
+    setShowResult(false);
+  };
+
+  const copyStarterPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(starterPrompt);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <section className={styles.aiStarter}>
@@ -122,7 +175,10 @@ export default function AiStarterQuiz() {
       <div className={styles.providerGrid}>
         {providers.map((provider) => (
           <article className={styles.providerCard} key={provider.id}>
-            <div className={styles.providerName}>{provider.name}</div>
+            <div className={styles.providerHeader}>
+              <ProviderMark provider={provider} />
+              <div className={styles.providerName}>{provider.name}</div>
+            </div>
             <p>{provider.bestFor}</p>
             <small>{provider.note}</small>
             <a href={provider.url} target="_blank" rel="noreferrer">Open {provider.name} ↗</a>
@@ -145,40 +201,69 @@ export default function AiStarterQuiz() {
           <p>This is a fit quiz, not a benchmark. Pick the answer that sounds most like you.</p>
         </div>
 
-        <div className={styles.quizQuestions}>
-          {questions.map((question, questionIndex) => (
-            <fieldset className={styles.quizQuestion} key={question.id}>
-              <legend><span>{questionIndex + 1}</span>{question.prompt}</legend>
-              <div className={styles.quizAnswers}>
-                {question.answers.map((answer, answerIndex) => (
-                  <button
-                    type="button"
-                    key={answer.label}
-                    className={answers[question.id] === answerIndex ? styles.quizAnswerSelected : ""}
-                    onClick={() => setAnswers((current) => ({ ...current, [question.id]: answerIndex }))}
-                  >
-                    {answer.label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-          ))}
+        <div className={styles.quizProgressMeta}>
+          <span>{showResult ? "Complete" : `Question ${questionIndex + 1} of ${questions.length}`}</span>
+          <span>{Math.round(progress)}%</span>
+        </div>
+        <div className={styles.quizProgress} aria-hidden="true">
+          <span style={{ width: `${progress}%` }} />
         </div>
 
-        {complete ? (
+        {showResult ? (
           <div className={styles.quizResult}>
-            <span>Your starting point</span>
-            <h4>{winner.name}</h4>
+            <div className={styles.resultProvider}>
+              <ProviderMark provider={winner} />
+              <div>
+                <span>Your starting point</span>
+                <h4>{winner.name}</h4>
+              </div>
+            </div>
             <p>{winner.bestFor}</p>
             {runnerUp.score === winner.score && runnerUp.score > 0 ? (
               <small>You are nearly tied with {runnerUp.name}. Either is a sensible choice — pick one and start.</small>
             ) : (
-              <small>You can switch later. The point of Module 00 is to build the habit, not marry a provider.</small>
+              <small>You can switch later. The goal is to build the habit, not marry a provider.</small>
             )}
-            <a href={winner.url} target="_blank" rel="noreferrer">Start with {winner.name} ↗</a>
+            <div className={styles.resultActions}>
+              <a href={winner.url} target="_blank" rel="noreferrer">Start with {winner.name} ↗</a>
+              <button type="button" onClick={restartQuiz}><RotateCcw size={15} /> Retake quiz</button>
+            </div>
           </div>
         ) : (
-          <div className={styles.quizPending}>Answer all four questions to get a starting recommendation.</div>
+          <fieldset className={styles.quizQuestion}>
+            <legend><span>{questionIndex + 1}</span>{question.prompt}</legend>
+            <div className={styles.quizAnswers}>
+              {question.answers.map((answer, answerIndex) => (
+                <button
+                  type="button"
+                  key={answer.label}
+                  className={selectedAnswer === answerIndex ? styles.quizAnswerSelected : ""}
+                  onClick={() => setAnswers((current) => ({ ...current, [question.id]: answerIndex }))}
+                >
+                  {answer.label}
+                  {selectedAnswer === answerIndex && <Check size={17} />}
+                </button>
+              ))}
+            </div>
+            <div className={styles.quizNav}>
+              <button
+                type="button"
+                className={styles.quizBack}
+                disabled={questionIndex === 0}
+                onClick={() => setQuestionIndex((current) => Math.max(0, current - 1))}
+              >
+                <ChevronLeft size={16} /> Back
+              </button>
+              <button
+                type="button"
+                className={styles.quizContinue}
+                disabled={selectedAnswer === undefined}
+                onClick={continueQuiz}
+              >
+                {questionIndex === questions.length - 1 ? "See my match" : "Continue"} <ChevronRight size={16} />
+              </button>
+            </div>
+          </fieldset>
         )}
       </div>
 
@@ -186,11 +271,13 @@ export default function AiStarterQuiz() {
         <span>Once your account is open</span>
         <h3>Do not explore every button. Start a conversation.</h3>
         <p>Paste this, or say it out loud:</p>
-        <blockquote>
-          I am brand new to using AI as a serious tool. Ask me one question at a time about what I do, what I already
-          know, what I want to learn or build, and how I like to learn. When you understand me, build a practical
-          learning path and give me only the first three things to do.
-        </blockquote>
+        <div className={styles.promptBox}>
+          <button type="button" className={styles.copyButton} onClick={copyStarterPrompt}>
+            {copied ? <Check size={15} /> : <Copy size={15} />}
+            {copied ? "Copied" : "Copy prompt"}
+          </button>
+          <blockquote>{starterPrompt}</blockquote>
+        </div>
       </div>
     </section>
   );
