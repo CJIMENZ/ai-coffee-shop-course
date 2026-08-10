@@ -250,25 +250,6 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
           </div>
         </article>
       </div>
-
-      <section className={styles.allModules}>
-        <div className={styles.sectionHead}>
-          <div className={styles.eyebrow}>All modules</div>
-          <h2>The complete path</h2>
-        </div>
-        <div className={styles.moduleGrid}>
-          {effectiveModules.map((item) => (
-            <button type="button" onClick={() => select(item.id)} key={item.id}>
-              <span className={styles.gridNumber}>{item.number}</span>
-              <div>
-                <small>{item.part} · {item.durationLabel}</small>
-                <strong>{item.title}</strong>
-                <p>{item.description}</p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }
