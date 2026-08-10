@@ -7,8 +7,6 @@ import {
   BookOpen,
   CheckCircle2,
   Clock3,
-  Film,
-  ListChecks,
   Play,
 } from "lucide-react";
 import type { CourseModule } from "@/lib/course-manifest";
@@ -149,20 +147,6 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
 
   return (
     <div className={styles.courseShell}>
-      <section className={styles.hero}>
-        <div className={styles.eyebrow}>The AI Coffee Shop course</div>
-        <h1>Watch it. Read it. <span>Try it.</span></h1>
-        <p>
-          Fourteen practical modules that move from using AI to building with it. Watch the short lesson, then use the
-          full written guide as your reference while you work through the examples yourself.
-        </p>
-        <div className={styles.heroMeta}>
-          <span><Film size={16} /> 14 modules</span>
-          <span><Clock3 size={16} /> ~76 minutes of video</span>
-          <span><ListChecks size={16} /> Full written playbook</span>
-        </div>
-      </section>
-
       <div className={styles.courseLayout}>
         <aside className={styles.sidebar}>
           <div className={styles.sidebarTop}>
