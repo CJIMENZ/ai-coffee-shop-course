@@ -15,6 +15,7 @@ import {
 import type { CourseModule } from "@/lib/course-manifest";
 import { courseParts } from "@/lib/course-manifest";
 import { courseLessons } from "@/lib/course-lessons";
+import AiStarterQuiz from "./AiStarterQuiz";
 import styles from "./learn.module.css";
 
 type PublishedVideo = { videoUrl: string; youtubeVideoId: string; publishedAt?: string };
@@ -169,6 +170,7 @@ export default function LearnCourse({ modules }: { modules: CourseModule[] }) {
           </header>
 
           <VideoStage module={active} />
+          {active.number === "00" && <AiStarterQuiz />}
 
           <div className={styles.readingIntro}>
             <div className={styles.readingLabel}><BookOpen size={15} /> Read the lesson</div>

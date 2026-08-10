@@ -1,0 +1,246 @@
+.aiStarter {
+  margin: 30px 0 38px;
+  padding: 28px;
+  border: 1px solid rgba(245, 200, 76, 0.2);
+  border-radius: 22px;
+  background:
+    radial-gradient(620px 360px at 100% 0%, rgba(245, 200, 76, 0.08), transparent 70%),
+    rgba(255, 248, 220, 0.025);
+}
+
+.aiStarterIntro {
+  max-width: 780px;
+}
+
+.aiStarterEyebrow,
+.quizHead > span,
+.quizResult > span,
+.firstConversation > span {
+  color: #f5c84c;
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aiStarterIntro h3,
+.quizHead h3,
+.firstConversation h3 {
+  margin: 9px 0 10px;
+  color: #fff4dc;
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.aiStarterIntro p,
+.quizHead p,
+.firstConversation p {
+  margin: 0;
+  color: #b9aa8f;
+  line-height: 1.7;
+}
+
+.providerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.providerCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 19px;
+  border: 1px solid rgba(245, 200, 76, 0.12);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.providerName {
+  color: #fff4dc;
+  font-size: 1.18rem;
+  font-weight: 850;
+}
+
+.providerCard p {
+  margin: 9px 0;
+  color: #d2c4a7;
+  line-height: 1.55;
+}
+
+.providerCard small {
+  display: block;
+  margin-bottom: 18px;
+  color: #8f816b;
+  line-height: 1.5;
+}
+
+.providerCard a,
+.quizResult a {
+  width: fit-content;
+  margin-top: auto;
+  color: #171005;
+  background: #f5c84c;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.76rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.workplaceRule {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.3fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 200, 76, 0.16);
+  background: rgba(245, 200, 76, 0.055);
+}
+
+.workplaceRule strong {
+  color: #f5c84c;
+}
+
+.workplaceRule p {
+  margin: 0;
+  color: #b9aa8f;
+  line-height: 1.6;
+}
+
+.quizCard {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(245, 200, 76, 0.14);
+  background: #080705;
+}
+
+.quizQuestions {
+  display: grid;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.quizQuestion {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quizQuestion legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 10px;
+  color: #e9dcc0;
+  font-size: 0.95rem;
+  font-weight: 760;
+}
+
+.quizQuestion legend span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: #171005;
+  background: #f5c84c;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.quizAnswers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quizAnswers button {
+  min-height: 62px;
+  padding: 11px 13px;
+  text-align: left;
+  color: #b9aa8f;
+  background: rgba(255, 248, 220, 0.035);
+  border: 1px solid rgba(245, 200, 76, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  line-height: 1.45;
+}
+
+.quizAnswers button:hover,
+.quizAnswers .quizAnswerSelected {
+  color: #fff4dc;
+  border-color: rgba(245, 200, 76, 0.42);
+  background: rgba(245, 200, 76, 0.09);
+}
+
+.quizResult,
+.quizPending {
+  margin-top: 22px;
+  padding: 19px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 200, 76, 0.18);
+  background: rgba(245, 200, 76, 0.055);
+}
+
+.quizResult h4 {
+  margin: 5px 0 6px;
+  color: #fff4dc;
+  font-size: 1.7rem;
+}
+
+.quizResult p {
+  margin: 0 0 6px;
+  color: #d2c4a7;
+  line-height: 1.55;
+}
+
+.quizResult small {
+  display: block;
+  margin-bottom: 16px;
+  color: #9c8f77;
+  line-height: 1.5;
+}
+
+.quizPending {
+  color: #8f816b;
+  font-size: 0.84rem;
+}
+
+.firstConversation {
+  margin-top: 24px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(245, 200, 76, 0.11);
+}
+
+.firstConversation blockquote {
+  margin: 16px 0 0;
+  padding: 18px 20px;
+  color: #e9dcc0;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(245, 200, 76, 0.13);
+  border-left: 3px solid #f5c84c;
+  border-radius: 13px;
+  line-height: 1.68;
+}
+
+@media (max-width: 760px) {
+  .aiStarter {
+    padding: 20px;
+  }
+
+  .providerGrid,
+  .quizAnswers {
+    grid-template-columns: 1fr;
+  }
+
+  .workplaceRule {
+    grid-template-columns: 1fr;
+  }
+}
