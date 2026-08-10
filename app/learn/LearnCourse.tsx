@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,8 +16,19 @@ import { courseParts } from "@/lib/course-manifest";
 import { courseLessons } from "@/lib/course-lessons";
 import AiStarterQuiz from "./AiStarterQuiz";
 import styles from "./learn.module.css";
+import richStyles from "./RichLesson.module.css";
 
 type PublishedVideo = { videoUrl: string; youtubeVideoId: string; publishedAt?: string };
+type RichCourseCard = {
+  title: string;
+  html: string;
+  kind: "intro" | "default" | "exercise" | "build" | "resource" | "safety";
+};
+
+type LearnCourseProps = {
+  modules: CourseModule[];
+  richLessons: Record<string, RichCourseCard[]>;
+};
 
 function isYouTube(url: string) {
   return url.includes("youtube.com") || url.includes("youtu.be");
@@ -70,7 +80,26 @@ function VideoStage({ module }: { module: CourseModule }) {
   );
 }
 
-export default function LearnCourse({ modules }: { modules: CourseModule[] }) {
+function RichLessonCards({ cards }: { cards: RichCourseCard[] }) {
+  return (
+    <div className={richStyles.richLesson}>
+      {cards.map((card, index) => {
+        const kindClass = richStyles[`richCard_${card.kind}` as keyof typeof richStyles] ?? "";
+        return (
+          <section
+            key={`${card.title || "intro"}-${index}`}
+            className={`${richStyles.richCard} ${kindClass}`}
+          >
+            {card.title && <h3>{card.title}</h3>}
+            <div className={richStyles.richHtml} dangerouslySetInnerHTML={{ __html: card.html }} />
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function LearnCourse({ modules, richLessons }: LearnCourseProps) {
   const [activeId, setActiveId] = useState(modules[0]?.id ?? "module-00");
   const [published, setPublished] = useState<Record<string, PublishedVideo>>({});
 
@@ -101,6 +130,7 @@ export default function LearnCourse({ modules }: { modules: CourseModule[] }) {
   const activeIndex = Math.max(0, effectiveModules.findIndex((item) => item.id === activeId));
   const active = effectiveModules[activeIndex];
   const lesson = active ? courseLessons[active.number] : null;
+  const richCards = active ? richLessons[active.number] ?? [] : [];
   const grouped = useMemo(
     () => courseParts.map((part) => ({ part, modules: effectiveModules.filter((item) => item.part === part) })),
     [effectiveModules],
@@ -123,13 +153,13 @@ export default function LearnCourse({ modules }: { modules: CourseModule[] }) {
         <div className={styles.eyebrow}>The AI Coffee Shop course</div>
         <h1>Watch it. Read it. <span>Try it.</span></h1>
         <p>
-          Fourteen practical modules that move from using AI to building with it. Every lesson gives you the video,
-          the written walkthrough, and something concrete to do before moving on.
+          Fourteen practical modules that move from using AI to building with it. Watch the short lesson, then use the
+          full written guide as your reference while you work through the examples yourself.
         </p>
         <div className={styles.heroMeta}>
           <span><Film size={16} /> 14 modules</span>
           <span><Clock3 size={16} /> ~76 minutes of video</span>
-          <span><ListChecks size={16} /> Hands-on exercises</span>
+          <span><ListChecks size={16} /> Full written playbook</span>
         </div>
       </section>
 
@@ -164,7 +194,7 @@ export default function LearnCourse({ modules }: { modules: CourseModule[] }) {
               <h2>{active.title}</h2>
               <div className={styles.lessonMeta}>
                 <span><Clock3 size={14} /> {active.durationLabel}</span>
-                <span><BookOpen size={14} /> Video + written lesson</span>
+                <span><BookOpen size={14} /> Video + full written guide</span>
               </div>
             </div>
           </header>
@@ -186,61 +216,24 @@ export default function LearnCourse({ modules }: { modules: CourseModule[] }) {
             </div>
           </section>
 
-          <div className={styles.lessonBody}>
-            {lesson.sections.map((section, index) => (
-              <section className={styles.textSection} key={section.title}>
-                <div className={styles.sectionNumber}>{String(index + 1).padStart(2, "0")}</div>
-                <div>
-                  <h3>{section.title}</h3>
-                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                  {section.bullets && (
-                    <ul>
-                      {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-                    </ul>
-                  )}
-                </div>
-              </section>
-            ))}
-          </div>
-
-          <section className={styles.tryIt}>
-            <div className={styles.tryHeader}>
-              <span>Try it yourself</span>
-              <h3>{lesson.tryIt.title}</h3>
-              <p>{lesson.tryIt.intro}</p>
-            </div>
-
-            <div className={styles.steps}>
-              {lesson.tryIt.steps.map((step, index) => (
-                <div className={styles.step} key={`${step.title}-${index}`}>
-                  <div className={styles.stepNumber}>{index + 1}</div>
-                  <div className={styles.stepContent}>
-                    <h4>{step.title}</h4>
-                    <p>{step.text}</p>
-                    {step.code && <pre><code>{step.code}</code></pre>}
-                    {step.image && (
-                      <figure className={styles.stepImage}>
-                        <Image src={step.image.src} alt={step.image.alt} width={1400} height={788} />
-                        {step.image.caption && <figcaption>{step.image.caption}</figcaption>}
-                      </figure>
+          {richCards.length ? (
+            <RichLessonCards cards={richCards} />
+          ) : (
+            <div className={styles.lessonBody}>
+              {lesson.sections.map((section, index) => (
+                <section className={styles.textSection} key={section.title}>
+                  <div className={styles.sectionNumber}>{String(index + 1).padStart(2, "0")}</div>
+                  <div>
+                    <h3>{section.title}</h3>
+                    {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    {section.bullets && (
+                      <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
                     )}
                   </div>
-                </div>
+                </section>
               ))}
             </div>
-
-            {lesson.tryIt.prompt && (
-              <div className={styles.promptCard}>
-                <span>Prompt to try</span>
-                <p>{lesson.tryIt.prompt}</p>
-              </div>
-            )}
-
-            <div className={styles.successCard}>
-              <CheckCircle2 size={20} />
-              <div><strong>What success looks like</strong><p>{lesson.tryIt.success}</p></div>
-            </div>
-          </section>
+          )}
 
           <section className={styles.takeaway}>
             <span>Keep this</span>

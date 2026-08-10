@@ -1,5 +1,6 @@
 import PublicNav from "@/app/components/PublicNav";
 import { courseModules } from "@/lib/course-manifest";
+import { getCourseRichLessons } from "@/lib/course-rich-content";
 import LearnCourse from "./LearnCourse";
 import styles from "./learn.module.css";
 
@@ -22,10 +23,12 @@ const learnerModules = courseModules.map((module) => ({
 }));
 
 export default function LearnPage() {
+  const richLessons = getCourseRichLessons();
+
   return (
     <main className={styles.page}>
       <PublicNav />
-      <LearnCourse modules={learnerModules as typeof courseModules} />
+      <LearnCourse modules={learnerModules as typeof courseModules} richLessons={richLessons} />
     </main>
   );
 }

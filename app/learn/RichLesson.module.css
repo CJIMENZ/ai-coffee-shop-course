@@ -1,0 +1,295 @@
+.richLesson {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.richCard {
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid rgba(245, 200, 76, 0.12);
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(255, 248, 220, 0.045), rgba(255, 248, 220, 0.018)),
+    #080705;
+}
+
+.richCard > h3 {
+  margin: 0 0 18px;
+  color: #fff4dc;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.richCard_intro {
+  padding: 26px 28px;
+  border-color: rgba(245, 200, 76, 0.18);
+  background:
+    radial-gradient(650px 330px at 0% 0%, rgba(245, 200, 76, 0.075), transparent 68%),
+    rgba(255, 248, 220, 0.025);
+}
+
+.richCard_build {
+  border-color: rgba(245, 200, 76, 0.22);
+  background:
+    radial-gradient(680px 360px at 100% 0%, rgba(245, 200, 76, 0.09), transparent 70%),
+    rgba(245, 200, 76, 0.03);
+}
+
+.richCard_build > h3::before {
+  content: "FIELD NOTE";
+  display: block;
+  margin-bottom: 9px;
+  color: #f5c84c;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.richCard_exercise {
+  border-color: rgba(245, 200, 76, 0.34);
+  background:
+    radial-gradient(720px 400px at 100% 0%, rgba(245, 200, 76, 0.12), transparent 68%),
+    rgba(245, 200, 76, 0.045);
+}
+
+.richCard_exercise > h3::before {
+  content: "DO THIS BEFORE MOVING ON";
+  display: block;
+  margin-bottom: 9px;
+  color: #f5c84c;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.richCard_safety {
+  border-color: rgba(255, 193, 92, 0.26);
+  background: rgba(255, 193, 92, 0.045);
+}
+
+.richCard_safety > h3::before {
+  content: "SAFETY / SECURITY";
+  display: block;
+  margin-bottom: 9px;
+  color: #f5c84c;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.richCard_resource {
+  border-style: dashed;
+  border-color: rgba(245, 200, 76, 0.24);
+}
+
+.richHtml {
+  color: #b9aa8f;
+  font-size: 0.98rem;
+  line-height: 1.78;
+}
+
+.richHtml > :first-child {
+  margin-top: 0;
+}
+
+.richHtml > :last-child {
+  margin-bottom: 0;
+}
+
+.richHtml p {
+  margin: 0 0 16px;
+}
+
+.richHtml strong {
+  color: #eee1c5;
+  font-weight: 800;
+}
+
+.richHtml em {
+  color: #d9cbb0;
+}
+
+.richHtml h3 {
+  margin: 30px 0 10px;
+  color: #f5e9ce;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.richHtml h3:first-child {
+  margin-top: 0;
+}
+
+.richHtml ul,
+.richHtml ol {
+  margin: 14px 0 20px;
+  padding-left: 24px;
+}
+
+.richHtml li {
+  margin: 8px 0;
+  padding-left: 3px;
+}
+
+.richHtml li::marker {
+  color: #f5c84c;
+  font-weight: 800;
+}
+
+.richHtml blockquote {
+  margin: 20px 0;
+  padding: 17px 19px;
+  color: #eadcc1;
+  background: rgba(245, 200, 76, 0.045);
+  border: 1px solid rgba(245, 200, 76, 0.12);
+  border-left: 3px solid #f5c84c;
+  border-radius: 12px;
+  line-height: 1.72;
+}
+
+.richHtml blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.richHtml code {
+  color: #f3dfb6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.richHtml p code,
+.richHtml li code,
+.richHtml td code {
+  padding: 0.15em 0.36em;
+  border: 1px solid rgba(245, 200, 76, 0.11);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.34);
+}
+
+.richHtml pre {
+  overflow-x: auto;
+  margin: 18px 0 22px;
+  padding: 18px 20px;
+  border: 1px solid rgba(245, 200, 76, 0.14);
+  border-radius: 13px;
+  background: #030302;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.richHtml pre code {
+  display: block;
+  min-width: max-content;
+  color: #efe2c5;
+  white-space: pre;
+  font-size: 0.82rem;
+  line-height: 1.62;
+}
+
+.richHtml hr {
+  height: 1px;
+  margin: 28px 0;
+  border: 0;
+  background: rgba(245, 200, 76, 0.1);
+}
+
+.richHtml table {
+  width: 100%;
+  margin: 20px 0 24px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid rgba(245, 200, 76, 0.13);
+  border-radius: 12px;
+  font-size: 0.86rem;
+}
+
+.richHtml th,
+.richHtml td {
+  padding: 11px 13px;
+  text-align: left;
+  vertical-align: top;
+  border-right: 1px solid rgba(245, 200, 76, 0.08);
+  border-bottom: 1px solid rgba(245, 200, 76, 0.08);
+}
+
+.richHtml th:last-child,
+.richHtml td:last-child {
+  border-right: 0;
+}
+
+.richHtml tr:last-child td {
+  border-bottom: 0;
+}
+
+.richHtml th {
+  color: #f3e4c3;
+  background: rgba(245, 200, 76, 0.065);
+  font-size: 0.73rem;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+
+.richHtml td {
+  color: #bbae94;
+  background: rgba(255, 248, 220, 0.012);
+}
+
+.richHtml a {
+  color: #f5c84c;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 200, 76, 0.38);
+  text-underline-offset: 3px;
+}
+
+.richHtml a:hover {
+  color: #ffe29a;
+}
+
+.richHtml figure {
+  overflow: hidden;
+  margin: 24px 0;
+  border: 1px solid rgba(245, 200, 76, 0.14);
+  border-radius: 15px;
+  background: #030302;
+}
+
+.richHtml figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.richHtml figcaption {
+  padding: 10px 13px;
+  color: #8f816b;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 760px) {
+  .richLesson {
+    gap: 12px;
+  }
+
+  .richCard {
+    padding: 21px 18px;
+    border-radius: 16px;
+  }
+
+  .richHtml {
+    font-size: 0.94rem;
+  }
+
+  .richHtml table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .richHtml pre {
+    margin-left: -4px;
+    margin-right: -4px;
+    padding: 15px;
+  }
+}
