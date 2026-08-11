@@ -45,10 +45,15 @@ function youtubeEmbed(url: string) {
 }
 
 function addCopyControls(html: string) {
-  return html.replace(
-    /<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/gi,
-    (quote) => `<div data-copy-wrap="true">${quote}<button type="button" data-copy-prompt="true" aria-label="Copy this prompt">Copy</button></div>`,
-  );
+  return html
+    .replace(
+      /<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/gi,
+      (quote) => `<div data-copy-wrap="true">${quote}<button type="button" data-copy-prompt="true" aria-label="Copy this prompt">Copy</button></div>`,
+    )
+    .replace(
+      /<pre\b[^>]*data-copy-prompt-source="true"[^>]*>[\s\S]*?<\/pre>/gi,
+      (code) => `<div data-copy-wrap="true">${code}<button type="button" data-copy-prompt="true" aria-label="Copy this prompt">Copy</button></div>`,
+    );
 }
 
 function VideoStage({ module }: { module: CourseModule }) {
@@ -91,8 +96,8 @@ function RichLessonCards({ cards }: { cards: RichCourseCard[] }) {
     const button = target.closest<HTMLButtonElement>("[data-copy-prompt]");
     if (!button) return;
 
-    const quote = button.parentElement?.querySelector("blockquote");
-    const rawText = quote?.textContent?.trim();
+    const source = button.parentElement?.querySelector("blockquote, pre");
+    const rawText = source?.textContent?.trim();
     if (!rawText) return;
 
     const text = rawText
