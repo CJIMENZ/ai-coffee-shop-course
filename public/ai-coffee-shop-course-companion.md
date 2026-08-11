@@ -86,6 +86,18 @@ Learn how an AI client discovers and calls governed tools. Prefer narrow busines
 
 Distinguish chatbots, tool-using assistants, deterministic workflows, and goal-directed agents. Use the simplest shape that solves the problem reliably and define clear stop conditions.
 
+Use this five-layer AI Coffee Shop mental model to understand the engineering work around modern AI systems:
+
+1. **Prompt engineering — how you ask.** Instructions, goals, constraints, examples, tone, and output shape.
+2. **Context engineering — what the model can see right now.** Conversation history, files, retrieved data, memory, tool definitions, and tool results. The prompt is part of the context; context engineering is the larger problem.
+3. **Harness engineering — what surrounds the model.** Tools, permissions, sandboxing, files, memory, approvals, tests, tracing, retries, and other runtime scaffolding.
+4. **Loop engineering — how it keeps going and how it stops.** Define the trigger, think/act/observe cycle, feedback into the next turn, human checkpoints, completion criteria, timeouts, and hard limits.
+5. **Graph engineering — how multiple agents or workflows coordinate.** Decide what specialists exist, what each owns, who can route or delegate to whom, and how state and results move between nodes. A2A is one protocol that can help independent agents discover capabilities and exchange work; it is not the whole graph design.
+
+A useful progression to remember is:
+
+**Prompt + context = useful conversation → + harness = capable assistant → + loop = agent → + graph = multi-agent system**
+
 #### Module 12 — Build & Ship a Web App
 
 Bring the pieces together in a real web application. Move from a local idea to a tested product that another person can use.
