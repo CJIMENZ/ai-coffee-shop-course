@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Copy, RotateCcw } from "lucide-react";
 import styles from "./AiStarterQuiz.module.css";
@@ -13,7 +14,6 @@ type Provider = {
   name: string;
   url: string;
   iconUrl: string;
-  fallback: string;
   bestFor: string;
   note: string;
 };
@@ -23,8 +23,7 @@ const providers: Provider[] = [
     id: "chatgpt",
     name: "ChatGPT",
     url: "https://chatgpt.com/",
-    iconUrl: "https://chatgpt.com/favicon.ico",
-    fallback: "C",
+    iconUrl: "/course-assets/provider-icons/chatgpt.png",
     bestFor: "A balanced first AI for learning, everyday questions, files, voice, and general building.",
     note: "A strong default if you want a broad, general-purpose starting point.",
   },
@@ -32,8 +31,7 @@ const providers: Provider[] = [
     id: "claude",
     name: "Claude",
     url: "https://claude.ai/",
-    iconUrl: "https://claude.ai/favicon.ico",
-    fallback: "C",
+    iconUrl: "/course-assets/provider-icons/claude.png",
     bestFor: "Long explanations, writing, reasoning through documents, and learning while you build.",
     note: "A strong fit if you like thoughtful, longer-form collaboration and explanation.",
   },
@@ -41,8 +39,7 @@ const providers: Provider[] = [
     id: "gemini",
     name: "Gemini",
     url: "https://gemini.google.com/",
-    iconUrl: "https://gemini.google.com/favicon.ico",
-    fallback: "G",
+    iconUrl: "/course-assets/provider-icons/gemini.jpeg",
     bestFor: "People who already live in Google products and want their AI experience close to that ecosystem.",
     note: "A natural starting point when Gmail, Drive, Docs, and other Google tools are already your home base.",
   },
@@ -50,8 +47,7 @@ const providers: Provider[] = [
     id: "grok",
     name: "Grok",
     url: "https://grok.com/",
-    iconUrl: "https://grok.com/favicon.ico",
-    fallback: "G",
+    iconUrl: "/course-assets/provider-icons/grok.png",
     bestFor: "People especially interested in current internet conversation, trends, and the X ecosystem.",
     note: "A natural fit when live web context and the X ecosystem matter most to you.",
   },
@@ -118,8 +114,7 @@ function scoreQuiz(answers: Record<string, number>) {
 function ProviderMark({ provider }: { provider: Provider }) {
   return (
     <span className={styles.providerLogo} aria-hidden="true">
-      <span>{provider.fallback}</span>
-      <img src={provider.iconUrl} alt="" loading="lazy" />
+      <Image src={provider.iconUrl} alt="" width={38} height={38} unoptimized />
     </span>
   );
 }
