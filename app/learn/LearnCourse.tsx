@@ -38,7 +38,7 @@ function youtubeEmbed(url: string) {
     const id = parsed.hostname.includes("youtu.be")
       ? parsed.pathname.replace("/", "")
       : parsed.searchParams.get("v");
-    return id ? `https://www.youtube.com/embed/${id}` : url;
+    return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : url;
   } catch {
     return url;
   }
@@ -101,8 +101,8 @@ function RichLessonCards({ cards }: { cards: RichCourseCard[] }) {
     if (!rawText) return;
 
     const text = rawText
-      .replace(/^[“\"]\s*/, "")
-      .replace(/\s*[”\"]$/, "")
+      .replace(/^[“"]\s*/, "")
+      .replace(/\s*[”"]$/, "")
       .trim();
 
     try {
@@ -154,9 +154,12 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
   }, []);
 
   const effectiveModules = useMemo(
-    () => modules.map((module) => published[module.number]
-      ? { ...module, videoUrl: published[module.number].videoUrl, status: "published" as const }
-      : module),
+    () => modules.map((module) => {
+      if (module.videoUrl) return module;
+      return published[module.number]
+        ? { ...module, videoUrl: published[module.number].videoUrl, status: "published" as const }
+        : module;
+    }),
     [modules, published],
   );
 
