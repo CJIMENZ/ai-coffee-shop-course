@@ -249,6 +249,7 @@ export const courseLessons: Record<string, CourseLesson> = {
       "Separate stable memory from temporary task context.",
       "Decide what information is worth saving.",
       "Keep memories concise, current, and free of secrets.",
+      "Instruct an AI to interview you, draft a proposed memory, and wait for approval before saving it.",
       "Use memory to reduce repeated explanation without making stale assumptions invisible.",
     ],
     sections: [
@@ -274,12 +275,13 @@ export const courseLessons: Record<string, CourseLesson> = {
     ],
     tryIt: {
       title: "Create your first useful memory set",
-      intro: "Write a tiny profile that would save you from repeating yourself in future AI sessions.",
+      intro: "Let your AI do the interviewing and drafting. Your job is to review what deserves to survive into future sessions.",
       steps: [
-        { title: "List recurring facts", text: "Write down your role, common tools, preferred working style, and one or two recurring goals." },
-        { title: "Remove task-specific details", text: "Delete anything that is only true for today’s ticket, file, or conversation." },
-        { title: "Remove sensitive data", text: "Make sure there are no credentials, personal secrets, or values that belong in secure storage." },
-        { title: "Save and test", text: "Save the remaining facts using your AI product’s memory mechanism, then start a new conversation and see whether the context actually improves the answer." },
+        { title: "Ask for an interview", text: "Tell your AI to ask one question at a time about your role, tools, working style, recurring goals, project conventions, and safety boundaries." },
+        { title: "Have it separate the context", text: "Ask it to distinguish durable facts from temporary details that are only true for today’s task or file." },
+        { title: "Review before saving", text: "Require the AI to show you the proposed memory first. Edit or reject anything inaccurate, unnecessary, assumed, or sensitive." },
+        { title: "Approve and save", text: "After review, save the approved version using your product’s memory feature or a short project briefing file." },
+        { title: "Test it fresh", text: "Start a new conversation and ask a familiar question. If the first answer is not clearly more relevant, tighten the memory and test again." },
       ],
       success: "A fresh conversation can begin with useful context without you pasting the same biography and tool list again.",
     },

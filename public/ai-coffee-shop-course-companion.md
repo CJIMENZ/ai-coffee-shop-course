@@ -54,6 +54,8 @@ Improve results with clear goals, relevant context, real constraints, useful exa
 
 Move durable facts and preferences out of one-off chats so future conversations can start with useful context. Keep memory small, stable, reviewable, and free of sensitive information.
 
+Ask your AI to interview you one question at a time, separate durable facts from temporary details, exclude anything sensitive, and show you the proposed memory before saving it. Approve or edit each item, then test the memory in a fresh conversation.
+
 #### Module 05 — Skills
 
 Turn repeated explanations into reusable workflows. Define the inputs, ordered steps, validation checks, expected output, and conditions that should stop for human review.
