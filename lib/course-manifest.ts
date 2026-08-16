@@ -48,22 +48,22 @@ const module = (
 export const courseModules: CourseModule[] = [
   module("00", "The Method", "The Method", "Foundations", "Learn the core loop: ask, do, save, automate, and ask again. Start with conversation before worrying about code.", {
     durationLabel: "5:02",
-    videoUrl: "https://www.youtube.com/watch?v=3Gj_GI7UQdg",
+    videoUrl: "https://www.youtube.com/watch?v=dM-gNWHTUMQ",
     status: "published",
   }),
   module("01", "What Is AI & How Does It Actually Work", "What Is AI?", "Foundations", "Build a useful mental model for LLMs, tokens, context windows, hallucinations, models, chatbots, and agents.", {
     durationLabel: "5:46",
-    videoUrl: "https://www.youtube.com/watch?v=BIGkja7Akrs",
+    videoUrl: "https://www.youtube.com/watch?v=tK9l5dKVt90",
     status: "published",
   }),
   module("02", "Set Up Your Toolkit", "Your Toolkit", "Foundations", "Get the small set of tools you need to learn by building instead of collecting random AI courses.", {
     durationLabel: "6:10",
-    videoUrl: "https://www.youtube.com/watch?v=ovAK2VP1pRA",
+    videoUrl: "https://www.youtube.com/watch?v=zIPZ6xO3rHs",
     status: "published",
   }),
   module("03", "Talking to Claude", "Talking to AI", "Foundations", "Give AI better context, ask better questions, iterate in conversation, and turn errors into part of the curriculum.", {
     durationLabel: "6:44",
-    videoUrl: "https://www.youtube.com/watch?v=l0Us9r3aEVE",
+    videoUrl: "https://www.youtube.com/watch?v=hh1He5urjI4",
     status: "published",
   }),
   module("04", "Memory: Making Claude Remember", "Memory", "Superpowers", "Move stable context out of one-off chats so your AI work compounds instead of restarting from zero.", { durationLabel: "4:16" }),
