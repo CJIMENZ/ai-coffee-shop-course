@@ -1,32 +1,19 @@
-import PublicNav from "@/app/components/PublicNav";
 import { courseModules } from "@/lib/course-manifest";
-import { getCourseRichLessons, type RichCourseCard } from "@/lib/course-rich-content";
+import courseContent from "@/lib/course-rich-content.json";
+import type { RichCourseCard } from "./LearnCourse";
 import LearnCourse from "./LearnCourse";
 import styles from "./learn.module.css";
 
 export const metadata = {
-  title: "Learn",
+  title: "AI Coffee Shop | Learn AI by Building",
   description: "Fourteen practical modules from AI fundamentals to agents and shipping a web app.",
 };
-
-const learnerModules = courseModules.map((module) => ({
-  id: module.id,
-  number: module.number,
-  slug: module.slug,
-  title: module.title,
-  shortTitle: module.shortTitle,
-  part: module.part,
-  description: module.description,
-  videoUrl: module.videoUrl,
-  durationLabel: module.durationLabel,
-  status: module.status,
-}));
 
 const aiEngineeringLayersCard: RichCourseCard = {
   title: "Five layers of AI engineering",
   kind: "default",
   html: `<p>You have already touched most of these ideas separately. Here is a simple way to see how they stack when you move from chatting with AI to engineering systems with it.</p>
-<p data-lesson-point="true"><strong>This is an AI Coffee Shop teaching model, not an official five-level industry standard.</strong> The individual ideas are real engineering disciplines; this framework gives you one picture for remembering how they relate.</p>
+<p data-lesson-point="true"><strong>AI Coffee Shop uses these five layers as a teaching model.</strong> The individual ideas are real engineering disciplines; this framework gives you one picture for remembering how they relate.</p>
 <p data-prompt-formula="true"><strong>Prompt</strong><span>→</span><strong>Context</strong><span>→</span><strong>Harness</strong><span>→</span><strong>Loop</strong><span>→</span><strong>Graph</strong></p>
 <div data-prompt-recipe="true">
   <section><span>01</span><div><strong>Prompt engineering</strong><p><em>How you ask.</em> The instructions, goal, constraints, examples, tone, and output shape you give the model.</p><small>“Summarize these support tickets, group them by root cause, and show the top three patterns.”</small></div></section>
@@ -63,12 +50,11 @@ function addAiEngineeringLayers(richLessons: Record<string, RichCourseCard[]>) {
 }
 
 export default function LearnPage() {
-  const richLessons = addAiEngineeringLayers(getCourseRichLessons());
+  const richLessons = addAiEngineeringLayers(courseContent as Record<string, RichCourseCard[]>);
 
   return (
     <main className={styles.page}>
-      <PublicNav />
-      <LearnCourse modules={learnerModules as typeof courseModules} richLessons={richLessons} />
+      <LearnCourse modules={courseModules} richLessons={richLessons} />
     </main>
   );
 }

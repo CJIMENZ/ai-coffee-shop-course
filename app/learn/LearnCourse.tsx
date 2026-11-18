@@ -7,7 +7,6 @@ import {
   BookOpen,
   CheckCircle2,
   Clock3,
-  Play,
 } from "lucide-react";
 import type { CourseModule } from "@/lib/course-manifest";
 import { courseParts } from "@/lib/course-manifest";
@@ -16,8 +15,7 @@ import AiStarterQuiz from "./AiStarterQuiz";
 import styles from "./learn.module.css";
 import richStyles from "./RichLesson.module.css";
 
-type PublishedVideo = { videoUrl: string; youtubeVideoId: string; publishedAt?: string };
-type RichCourseCard = {
+export type RichCourseCard = {
   title: string;
   html: string;
   kind: "intro" | "default" | "exercise" | "build" | "resource" | "safety";
@@ -63,6 +61,7 @@ function VideoStage({ module }: { module: CourseModule }) {
         <iframe
           src={youtubeEmbed(module.videoUrl)}
           title={`${module.number} ${module.title}`}
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />
@@ -78,16 +77,7 @@ function VideoStage({ module }: { module: CourseModule }) {
     );
   }
 
-  return (
-    <div className={styles.videoPlaceholder}>
-      <div>
-        <div className={styles.playOrb}><Play size={28} fill="currentColor" /></div>
-        <span className={styles.lessonPill}>Video lesson coming soon</span>
-        <h3>You can start with the written lesson now.</h3>
-        <p>The complete walkthrough, examples, and hands-on exercise are directly below.</p>
-      </div>
-    </div>
-  );
+  return null;
 }
 
 function RichLessonCards({ cards }: { cards: RichCourseCard[] }) {
@@ -139,42 +129,19 @@ function RichLessonCards({ cards }: { cards: RichCourseCard[] }) {
 
 export default function LearnCourse({ modules, richLessons }: LearnCourseProps) {
   const [activeId, setActiveId] = useState(modules[0]?.id ?? "module-00");
-  const [published, setPublished] = useState<Record<string, PublishedVideo>>({});
-
-  useEffect(() => {
-    const refresh = () => {
-      fetch("/api/course/public", { cache: "no-store" })
-        .then((response) => (response.ok ? response.json() : null))
-        .then((data) => data?.videos && setPublished(data.videos))
-        .catch(() => {});
-    };
-    refresh();
-    const timer = window.setInterval(refresh, 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const effectiveModules = useMemo(
-    () => modules.map((module) => {
-      if (module.videoUrl) return module;
-      return published[module.number]
-        ? { ...module, videoUrl: published[module.number].videoUrl, status: "published" as const }
-        : module;
-    }),
-    [modules, published],
-  );
 
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
-    if (hash && effectiveModules.some((item) => item.id === hash)) setActiveId(hash);
-  }, [effectiveModules]);
+    if (hash && modules.some((item) => item.id === hash)) setActiveId(hash);
+  }, [modules]);
 
-  const activeIndex = Math.max(0, effectiveModules.findIndex((item) => item.id === activeId));
-  const active = effectiveModules[activeIndex];
+  const activeIndex = Math.max(0, modules.findIndex((item) => item.id === activeId));
+  const active = modules[activeIndex];
   const lesson = active ? courseLessons[active.number] : null;
   const richCards = active ? richLessons[active.number] ?? [] : [];
   const grouped = useMemo(
-    () => courseParts.map((part) => ({ part, modules: effectiveModules.filter((item) => item.part === part) })),
-    [effectiveModules],
+    () => courseParts.map((part) => ({ part, modules: modules.filter((item) => item.part === part) })),
+    [modules],
   );
 
   const select = (id: string) => {
@@ -185,8 +152,8 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
 
   if (!active || !lesson) return null;
 
-  const previous = activeIndex > 0 ? effectiveModules[activeIndex - 1] : null;
-  const next = activeIndex < effectiveModules.length - 1 ? effectiveModules[activeIndex + 1] : null;
+  const previous = activeIndex > 0 ? modules[activeIndex - 1] : null;
+  const next = activeIndex < modules.length - 1 ? modules[activeIndex + 1] : null;
 
   return (
     <div className={styles.courseShell}>
@@ -194,7 +161,7 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
         <aside className={styles.sidebar}>
           <div className={styles.sidebarTop}>
             <span>Modules</span>
-            <strong>{String(activeIndex + 1).padStart(2, "0")} / {effectiveModules.length}</strong>
+            <strong>{String(activeIndex + 1).padStart(2, "0")} / {modules.length}</strong>
           </div>
           {grouped.map(({ part, modules: partModules }) => (
             <div className={styles.part} key={part}>
@@ -205,6 +172,7 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
                   key={item.id}
                   onClick={() => select(item.id)}
                   className={`${styles.moduleButton} ${item.id === active.id ? styles.activeButton : ""}`}
+                  aria-current={item.id === active.id ? "step" : undefined}
                 >
                   <span>{item.number}</span>
                   <strong>{item.shortTitle}</strong>
@@ -220,8 +188,8 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
               <div className={styles.lessonKicker}>Module {active.number} · {active.part}</div>
               <h2>{active.title}</h2>
               <div className={styles.lessonMeta}>
-                <span><Clock3 size={14} /> {active.durationLabel}</span>
-                <span><BookOpen size={14} /> Video + full written guide</span>
+                {active.videoUrl && active.durationLabel && <span><Clock3 size={14} /> {active.durationLabel} video</span>}
+                <span><BookOpen size={14} /> Written guide and exercise</span>
               </div>
             </div>
           </header>
