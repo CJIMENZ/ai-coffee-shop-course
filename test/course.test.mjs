@@ -33,3 +33,27 @@ test("local lesson images and downloads ship with the app", () => {
     }
   }
 });
+
+test("all modules link to distinct YouTube lessons", () => {
+  const videos = new Set();
+  for (const { id, videoUrl } of courseModules) {
+    assert.match(videoUrl, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/, id);
+    videos.add(videoUrl);
+  }
+  assert.equal(videos.size, courseModules.length);
+});
+
+test("code labs pair each exercise with its public repository and local check", () => {
+  const labs = courseModules.filter(({ lab }) => lab);
+  assert.deepEqual(labs.map(({ number, lab }) => [number, lab.repository, lab.check]), [
+    ["05", "skills-shelf", "python3 tests/check_examples.py"],
+    ["06", "codezilla-workflow-core", "npm ci\nnpm run verify"],
+    ["09", "ollama-local-workflows", "python3 -m unittest -v"],
+    ["10", "agent-first-nonprofit-starter", "npm ci\nnpm test"],
+  ]);
+  for (const { id, lab } of labs) {
+    for (const field of ["title", "runtime", "task", "expected"]) {
+      assert.ok(lab[field].trim(), `${id} needs ${field}`);
+    }
+  }
+});

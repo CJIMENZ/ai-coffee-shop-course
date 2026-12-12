@@ -7,8 +7,10 @@ import {
   BookOpen,
   CheckCircle2,
   Clock3,
+  ChevronDown,
+  Copy,
 } from "lucide-react";
-import type { CourseModule } from "@/lib/course-manifest";
+import type { CodeLab, CourseModule } from "@/lib/course-manifest";
 import { courseParts } from "@/lib/course-manifest";
 import { courseLessons } from "@/lib/course-lessons";
 import AiStarterQuiz from "./AiStarterQuiz";
@@ -78,6 +80,45 @@ function VideoStage({ module }: { module: CourseModule }) {
   }
 
   return null;
+}
+
+function LessonLab({ lab }: { lab: CodeLab }) {
+  const [status, setStatus] = useState("");
+  const url = `https://github.com/CJIMENZ/${lab.repository}`;
+  const prompt = `Use a fresh local clone of ${url}. ${lab.task} Run these checks from the repository root and report the results.\n\n${lab.check}`;
+
+  async function copyPrompt() {
+    try {
+      await navigator.clipboard.writeText(prompt);
+      setStatus("Prompt copied");
+    } catch {
+      setStatus("Select the prompt and commands below to copy them manually.");
+    }
+  }
+
+  return (
+    <details className={styles.lab}>
+      <summary>
+        <span className={styles.lessonKicker}>Try the code</span>
+        <strong>{lab.title}</strong>
+        <ChevronDown aria-hidden="true" size={20} />
+      </summary>
+      <div className={styles.labBody}>
+        <p>
+          <a href={url} target="_blank" rel="noopener noreferrer">{lab.repository} on GitHub</a>
+          {" · "}{lab.runtime}
+        </p>
+        <div className={styles.labActions}>
+          <button type="button" onClick={copyPrompt}>
+            <Copy size={15} aria-hidden="true" /> Copy agent prompt
+          </button>
+          <span role="status">{status}</span>
+        </div>
+        <pre>{prompt}</pre>
+        <p><strong>What to look for</strong> · {lab.expected}</p>
+      </div>
+    </details>
+  );
 }
 
 function RichLessonCards({ cards }: { cards: RichCourseCard[] }) {
@@ -195,6 +236,7 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
           </header>
 
           <VideoStage module={active} />
+          {active.lab && <LessonLab key={active.id} lab={active.lab} />}
           {active.number === "00" && <AiStarterQuiz />}
 
           <div className={styles.readingIntro}>
