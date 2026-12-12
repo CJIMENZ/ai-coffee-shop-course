@@ -10,8 +10,8 @@ import {
   ChevronDown,
   Copy,
 } from "lucide-react";
-import type { CodeLab, CourseModule } from "@/lib/course-manifest";
-import { courseParts } from "@/lib/course-manifest";
+import type { CourseModule, LessonPractice } from "@/lib/course-manifest";
+import { courseParts, lessonHelpUrl, practicePrompt, projectStartUrl } from "@/lib/course-manifest";
 import { courseLessons } from "@/lib/course-lessons";
 import AiStarterQuiz from "./AiStarterQuiz";
 import styles from "./learn.module.css";
@@ -82,40 +82,40 @@ function VideoStage({ module }: { module: CourseModule }) {
   return null;
 }
 
-function LessonLab({ lab }: { lab: CodeLab }) {
+function LessonLab({ practice }: { practice: LessonPractice }) {
   const [status, setStatus] = useState("");
-  const url = `https://github.com/CJIMENZ/${lab.repository}`;
-  const prompt = `Use a fresh local clone of ${url}. ${lab.task} Run these checks from the repository root and report the results.\n\n${lab.check}`;
+  const prompt = practicePrompt(practice);
 
   async function copyPrompt() {
     try {
       await navigator.clipboard.writeText(prompt);
       setStatus("Prompt copied");
     } catch {
-      setStatus("Select the prompt and commands below to copy them manually.");
+      setStatus("Select the prompt below to copy it manually.");
     }
   }
 
   return (
     <details className={styles.lab}>
       <summary>
-        <span className={styles.lessonKicker}>Try the code</span>
-        <strong>{lab.title}</strong>
+        <span className={styles.lessonKicker}>Try it next</span>
+        <strong>{practice.title}</strong>
         <ChevronDown aria-hidden="true" size={20} />
       </summary>
       <div className={styles.labBody}>
-        <p>
-          <a href={url} target="_blank" rel="noopener noreferrer">{lab.repository} on GitHub</a>
-          {" · "}{lab.runtime}
-        </p>
+        <p>{practice.setup}</p>
+        {practice.resource && (
+          <p><a href={practice.resource.url} download={practice.resource.download}>{practice.resource.label}</a></p>
+        )}
         <div className={styles.labActions}>
           <button type="button" onClick={copyPrompt}>
-            <Copy size={15} aria-hidden="true" /> Copy agent prompt
+            <Copy size={15} aria-hidden="true" /> Copy prompt
           </button>
           <span role="status">{status}</span>
         </div>
         <pre>{prompt}</pre>
-        <p><strong>What to look for</strong> · {lab.expected}</p>
+        <p><strong>What to look for</strong> · {practice.expected}</p>
+        <p><strong>Try a variation</strong> · {practice.variation}</p>
       </div>
     </details>
   );
@@ -236,7 +236,7 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
           </header>
 
           <VideoStage module={active} />
-          {active.lab && <LessonLab key={active.id} lab={active.lab} />}
+          <LessonLab key={active.id} practice={active.practice} />
           {active.number === "00" && <AiStarterQuiz />}
 
           <div className={styles.readingIntro}>
@@ -276,6 +276,11 @@ export default function LearnCourse({ modules, richLessons }: LearnCourseProps) 
             <span>Keep this</span>
             <blockquote>{lesson.takeaway}</blockquote>
           </section>
+
+          <div className={styles.lessonSupport}>
+            <a href={projectStartUrl}>Explore projects to try</a>
+            <a href={lessonHelpUrl(active.number)}>Get help applying this lesson</a>
+          </div>
 
           <div className={styles.lessonNav}>
             <button type="button" disabled={!previous} onClick={() => previous && select(previous.id)}>

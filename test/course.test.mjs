@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { courseModules, courseParts } from "../lib/course-manifest.ts";
 import { courseLessons } from "../lib/course-lessons.ts";
+import { renderLabs } from "../scripts/update-labs.mjs";
 
 const richLessons = JSON.parse(readFileSync(new URL("../lib/course-rich-content.json", import.meta.url)));
 
@@ -43,17 +44,26 @@ test("all modules link to distinct YouTube lessons", () => {
   assert.equal(videos.size, courseModules.length);
 });
 
-test("code labs pair each exercise with its public repository and local check", () => {
-  const labs = courseModules.filter(({ lab }) => lab);
-  assert.deepEqual(labs.map(({ number, lab }) => [number, lab.repository, lab.check]), [
-    ["05", "skills-shelf", "python3 tests/check_examples.py"],
-    ["06", "codezilla-workflow-core", "npm ci\nnpm run verify"],
-    ["09", "ollama-local-workflows", "python3 -m unittest -v"],
-    ["10", "agent-first-nonprofit-starter", "npm ci\nnpm test"],
-  ]);
-  for (const { id, lab } of labs) {
-    for (const field of ["title", "runtime", "task", "expected"]) {
-      assert.ok(lab[field].trim(), `${id} needs ${field}`);
+test("all videos have complete practice exercises and runnable GitHub labs link to their repos", () => {
+  for (const { id, practice } of courseModules) {
+    for (const field of ["title", "setup", "task", "expected", "variation"]) {
+      assert.ok(practice[field].trim(), `${id} needs ${field}`);
     }
+    if (practice.check) {
+      assert.match(practice.resource?.url, /^https:\/\/github\.com\/CJIMENZ\/[\w-]+(?:\/tree\/[a-f0-9]{40}\/examples\/[\w-]+)?$/, id);
+    }
+    if (practice.resource?.download) {
+      assert.ok(existsSync(new URL(`../public${practice.resource.url}`, import.meta.url)), id);
+    }
+  }
+});
+
+test("the GitHub exercise guide matches the course and has stable module anchors", () => {
+  const guide = readFileSync(new URL("../labs.md", import.meta.url), "utf8");
+  assert.equal(guide, renderLabs());
+  for (const { number } of courseModules) {
+    assert.ok(guide.includes(`\n## Module ${number}\n`));
+    assert.ok(guide.includes(`https://www.aicoffeeshop.dev/learn#module-${number})`));
+    assert.ok(guide.includes(`work-with-me/?from=m${number})`));
   }
 });

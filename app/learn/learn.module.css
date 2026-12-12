@@ -725,6 +725,10 @@
   margin: 0;
 }
 
+.labBody p + p {
+  margin-top: 8px;
+}
+
 .labBody pre {
   white-space: pre-wrap;
   padding: 15px;
@@ -754,6 +758,15 @@
   background: #f5c84c;
   font-weight: 750;
   cursor: pointer;
+}
+
+.lessonSupport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 @media (max-width: 680px) {
