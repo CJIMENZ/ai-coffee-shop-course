@@ -41,7 +41,7 @@ Use the attached course companion to coach me. Ask one question at a time about 
 
 ### See how context changes an answer
 
-[Watch What Is AI & How Does It Actually Work](https://www.aicoffeeshop.dev/learn#module-01) · [Try the offline retrieval recipe](https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/retrieval-recipes)
+[Watch What Is AI & How Does It Actually Work](https://www.aicoffeeshop.dev/learn#module-01) · [Try the offline retrieval recipe](https://github.com/CJIMENZ/retrieval-recipes/tree/206cdc948eb738201c19635d701ed2f25f4daad6)
 
 Open a new chat. The prompt includes a fictional note you can check yourself.
 
@@ -61,7 +61,7 @@ A workshop note reads: ‘The lanterns go in the blue locker beside the east gat
 
 ### Check your Python workbench
 
-[Watch Set Up Your Toolkit](https://www.aicoffeeshop.dev/learn#module-02) · [Try a small Python project next](https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/python-recipes)
+[Watch Set Up Your Toolkit](https://www.aicoffeeshop.dev/learn#module-02) · [Try a small Python project next](https://github.com/CJIMENZ/python-recipes/tree/1e582dc13a37299af10d682310303a4b8488b43a)
 
 Use a coding assistant in a new folder with Python and Git installed.
 
@@ -174,20 +174,24 @@ npm run verify
 
 ### Query a local practice database
 
-[Watch Connecting to Your Data](https://www.aicoffeeshop.dev/learn#module-07) · [Open the SQL Explorer recipe](https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/streamlit-recipes)
+[Watch Connecting to Your Data](https://www.aicoffeeshop.dev/learn#module-07) · [Open the SQL Explorer recipe](https://github.com/CJIMENZ/streamlit-recipes/tree/148fb32194f096d68dd9ddaeb5ca272db81a24ff)
 
-Clone the linked repository at the linked revision and open examples/streamlit-recipes with Python 3.10 or later.
+Use Python 3.10 or later. Clone the repository and check out the revision below.
 
 **Copy this prompt**
 
 ```text
-Clone the linked repository at the linked revision and open examples/streamlit-recipes with Python 3.10 or later. The source is https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/streamlit-recipes.
+Use Python 3.10 or later. Clone the repository and check out the revision below.
 
-Trace the SQLite demo from demo_data.py through reports.py. Show me the area and minutes fields and point out where the area is passed as a parameter. Run the workshop summary and explain the result in one sentence.
+git clone https://github.com/CJIMENZ/streamlit-recipes.git
+cd streamlit-recipes
+git checkout --detach 148fb32194f096d68dd9ddaeb5ca272db81a24ff
 
-From the project directory, run these checks and report what happened.
+Read README.md and AGENTS.md. Run these commands from the repository root, then complete the task and report what happened.
 
 python3 -m reports --report summary --area workshop
+
+Trace the SQLite demo from demo_data.py through reports.py. Show me the area and minutes fields and point out where the area is passed as a parameter. Run the workshop summary and explain the result in one sentence.
 ```
 
 **What to look for** · The workshop CSV shows 3 tasks and 120 total minutes with no database account or Python packages required.
@@ -200,21 +204,25 @@ python3 -m reports --report summary --area workshop
 
 ### Ask a question through a Streamlit app
 
-[Watch Talking to Your Data](https://www.aicoffeeshop.dev/learn#module-08) · [Open the Streamlit SQL Explorer](https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/streamlit-recipes)
+[Watch Talking to Your Data](https://www.aicoffeeshop.dev/learn#module-08) · [Open the Streamlit SQL Explorer](https://github.com/CJIMENZ/streamlit-recipes/tree/148fb32194f096d68dd9ddaeb5ca272db81a24ff) · [Try offline retrieval with source citations](https://github.com/CJIMENZ/retrieval-recipes/tree/206cdc948eb738201c19635d701ed2f25f4daad6)
 
-Clone the linked repository at the linked revision, open examples/streamlit-recipes and activate a Python 3.11 or later virtual environment.
+Use Python 3.11 or later. Clone the repository and check out the revision below. Follow the README to create and activate a virtual environment for your shell.
 
 **Copy this prompt**
 
 ```text
-Clone the linked repository at the linked revision, open examples/streamlit-recipes and activate a Python 3.11 or later virtual environment. The source is https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/streamlit-recipes.
+Use Python 3.11 or later. Clone the repository and check out the revision below. Follow the README to create and activate a virtual environment for your shell.
 
-Start the app and open the local URL. In the SQLite demo, choose Area summary, enter workshop and run the report. Find the SQL behind the answer and download the result as CSV. Compare the CSV with the table in the browser.
+git clone https://github.com/CJIMENZ/streamlit-recipes.git
+cd streamlit-recipes
+git checkout --detach 148fb32194f096d68dd9ddaeb5ca272db81a24ff
 
-From the project directory, run these checks and report what happened.
+Read README.md and AGENTS.md. Run these commands from the repository root, then complete the task and report what happened.
 
 python3 -m pip install -r requirements.txt
 python3 -m streamlit run app.py
+
+Start the app and open the local URL. In the SQLite demo, choose Area summary, enter workshop and run the report. Find the SQL behind the answer and download the result as CSV. Compare the CSV with the table in the browser.
 ```
 
 **What to look for** · Both views show 3 workshop tasks and 120 total minutes. The query uses a placeholder for the area filter.
@@ -253,7 +261,7 @@ python3 -m unittest -v
 
 ### Find the limits of an MCP tool
 
-[Watch MCP: Giving Claude Hands](https://www.aicoffeeshop.dev/learn#module-10) · [Open agent-first-nonprofit-starter on GitHub](https://github.com/CJIMENZ/agent-first-nonprofit-starter)
+[Watch MCP: Giving Claude Hands](https://www.aicoffeeshop.dev/learn#module-10) · [Open agent-first-nonprofit-starter on GitHub](https://github.com/CJIMENZ/agent-first-nonprofit-starter) · [Try the read-only workshop search MCP tool](https://github.com/CJIMENZ/nextjs-recipes/tree/9958ea58c3ddc568837874c56389247b8866f7d0)
 
 Use a local clone of agent-first-nonprofit-starter with Node.js 24 or later and npm.
 
@@ -280,21 +288,25 @@ npm test
 
 ### Watch a planner revise its decision
 
-[Watch Building Bots & Agents](https://www.aicoffeeshop.dev/learn#module-11) · [Open Agent Workroom](https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/agent-workroom)
+[Watch Building Bots & Agents](https://www.aicoffeeshop.dev/learn#module-11) · [Open Agent Workroom](https://github.com/CJIMENZ/agent-workroom/tree/eb7dff30beea2189d247d670fe683a4ebad881e1)
 
-Clone the linked repository at the linked revision and open examples/agent-workroom with Python 3.10 or later.
+Use Python 3.10 or later. Clone the repository and check out the revision below.
 
 **Copy this prompt**
 
 ```text
-Clone the linked repository at the linked revision and open examples/agent-workroom with Python 3.10 or later. The source is https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/agent-workroom.
+Use Python 3.10 or later. Clone the repository and check out the revision below.
 
-Run the local venue exercise. Trace round one from planner to checker to recorder, then explain what lets the recorder recommend a different venue in round two. Show me where the run stops and which check makes the recorder hold a recommendation when approval is missing.
+git clone https://github.com/CJIMENZ/agent-workroom.git
+cd agent-workroom
+git checkout --detach eb7dff30beea2189d247d670fe683a4ebad881e1
 
-From the project directory, run these checks and report what happened.
+Read README.md and AGENTS.md. Run these commands from the repository root, then complete the task and report what happened.
 
 python3 -B workroom.py
 python3 -B -m unittest -v
+
+Run the local venue exercise. Trace round one from planner to checker to recorder, then explain what lets the recorder recommend a different venue in round two. Show me where the run stops and which check makes the recorder hold a recommendation when approval is missing.
 ```
 
 **What to look for** · The checker rejects the pavilion. The planner switches to the hall in round two and the recorder recommends it. Tests pass without a model or API key.
@@ -307,22 +319,26 @@ python3 -B -m unittest -v
 
 ### Build and preview a Next.js app
 
-[Watch Build & Ship a Web App](https://www.aicoffeeshop.dev/learn#module-12) · [Open the Next.js workshop catalog](https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/nextjs-recipes)
+[Watch Build & Ship a Web App](https://www.aicoffeeshop.dev/learn#module-12) · [Open the Next.js workshop catalog](https://github.com/CJIMENZ/nextjs-recipes/tree/9958ea58c3ddc568837874c56389247b8866f7d0)
 
-Clone the linked repository at the linked revision and open examples/nextjs-recipes with Node.js 24 and npm.
+Use Node.js 24 and npm. Clone the repository and check out the revision below.
 
 **Copy this prompt**
 
 ```text
-Clone the linked repository at the linked revision and open examples/nextjs-recipes with Node.js 24 and npm. The source is https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples/nextjs-recipes.
+Use Node.js 24 and npm. Clone the repository and check out the revision below.
 
-Build the fictional workshop catalog, open its local production preview and filter for Sunday, Clay and tile. Open the matching workshop and trace which file provides the session data. Explain how someone could verify the same flow after deployment.
+git clone https://github.com/CJIMENZ/nextjs-recipes.git
+cd nextjs-recipes
+git checkout --detach 9958ea58c3ddc568837874c56389247b8866f7d0
 
-From the project directory, run these checks and report what happened.
+Read README.md and AGENTS.md. Run these commands from the repository root, then complete the task and report what happened.
 
 npm ci
 npm run verify
 npm start
+
+Build the fictional workshop catalog, open its local production preview and filter for Sunday, Clay and tile. Open the matching workshop and trace which file provides the session data. Explain how someone could verify the same flow after deployment.
 ```
 
 **What to look for** · Verification passes. The app shows one result, Patterned tiles, and opens its Sunday 3 p.m. session details.

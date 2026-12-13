@@ -4,6 +4,7 @@ export type LessonPractice = {
   title: string;
   setup: string;
   resource?: { label: string; url: string; download?: boolean };
+  relatedResource?: { label: string; url: string };
   check?: string;
   expected: string;
   task: string;
@@ -12,16 +13,34 @@ export type LessonPractice = {
 
 export const projectStartUrl = "https://cjimenz.github.io/CJIMENZ/start/";
 
-const kitRoot = "https://github.com/CJIMENZ/CJIMENZ/tree/bec185fa615837d7193a85c5dc5d91ddb0ea4c5c/examples";
+const kitUrls = {
+  "python-recipes": "https://github.com/CJIMENZ/python-recipes/tree/1e582dc13a37299af10d682310303a4b8488b43a",
+  "streamlit-recipes": "https://github.com/CJIMENZ/streamlit-recipes/tree/148fb32194f096d68dd9ddaeb5ca272db81a24ff",
+  "agent-workroom": "https://github.com/CJIMENZ/agent-workroom/tree/eb7dff30beea2189d247d670fe683a4ebad881e1",
+  "retrieval-recipes": "https://github.com/CJIMENZ/retrieval-recipes/tree/206cdc948eb738201c19635d701ed2f25f4daad6",
+  "nextjs-recipes": "https://github.com/CJIMENZ/nextjs-recipes/tree/9958ea58c3ddc568837874c56389247b8866f7d0",
+};
 
 export function lessonHelpUrl(number: string) {
   return `https://cjimenz.github.io/CJIMENZ/work-with-me/?from=m${number}`;
 }
 
 export function practicePrompt({ resource, setup, task, check }: LessonPractice) {
-  return check && resource
-    ? `${setup} The source is ${resource.url}.\n\n${task}\n\nFrom the project directory, run these checks and report what happened.\n\n${check}`
-    : task;
+  if (!check || !resource) return task;
+
+  const pinnedSource = resource.url.match(/^(https:\/\/github\.com\/CJIMENZ\/([\w-]+))\/tree\/([0-9a-f]{40})$/);
+  if (!pinnedSource) {
+    return `${setup} The source is ${resource.url}.\n\n${task}\n\nFrom the project directory, run these checks and report what happened.\n\n${check}`;
+  }
+
+  const [, repository, directory, commit] = pinnedSource;
+  return [
+    setup,
+    `git clone ${repository}.git\ncd ${directory}\ngit checkout --detach ${commit}`,
+    "Read README.md and AGENTS.md. Run these commands from the repository root, then complete the task and report what happened.",
+    check,
+    task,
+  ].join("\n\n");
 }
 
 export type CourseModule = {
@@ -81,7 +100,7 @@ export const courseModules: CourseModule[] = [
     practice: {
       title: "See how context changes an answer",
       setup: "Open a new chat. The prompt includes a fictional note you can check yourself.",
-      resource: { label: "Try the offline retrieval recipe", url: `${kitRoot}/retrieval-recipes` },
+      resource: { label: "Try the offline retrieval recipe", url: kitUrls["retrieval-recipes"] },
       task: "A workshop note reads: ‘The lanterns go in the blue locker beside the east gate.’ What time does the gate close? Answer using only the note. Quote any supporting words, and say when information is missing. Then tell a new volunteer where to return a lantern and explain which part of the prompt helped you answer.",
       expected: "The closing time is unknown. The return location is the blue locker beside the east gate, supported by the note.",
       variation: "Add ‘The east gate closes at 6 p.m.’ and ask the first question again. Check the new quote against the source.",
@@ -93,7 +112,7 @@ export const courseModules: CourseModule[] = [
     practice: {
       title: "Check your Python workbench",
       setup: "Use a coding assistant in a new folder with Python and Git installed.",
-      resource: { label: "Try a small Python project next", url: `${kitRoot}/python-recipes` },
+      resource: { label: "Try a small Python project next", url: kitUrls["python-recipes"] },
       task: "Help me set up this practice folder for my operating system. Create and activate a Python virtual environment named .venv. Initialize Git and ignore .venv/ and .env. Install python-dotenv in the virtual environment, pin its version in requirements.txt, and create a hello.py that checks a fake setting from .env without printing its value. Show me which Python is running and check what Git is ignoring.",
       expected: "The active Python comes from .venv. Running hello.py confirms the setting loaded, and git check-ignore lists .env and .venv/.",
       variation: "Temporarily rename your fake .env and check that the script gives a clear missing-setting message.",
@@ -152,8 +171,8 @@ export const courseModules: CourseModule[] = [
     videoUrl: "https://www.youtube.com/watch?v=zIyfpkLbpbs",
     practice: {
       title: "Query a local practice database",
-      setup: "Clone the linked repository at the linked revision and open examples/streamlit-recipes with Python 3.10 or later.",
-      resource: { label: "Open the SQL Explorer recipe", url: `${kitRoot}/streamlit-recipes` },
+      setup: "Use Python 3.10 or later. Clone the repository and check out the revision below.",
+      resource: { label: "Open the SQL Explorer recipe", url: kitUrls["streamlit-recipes"] },
       check: "python3 -m reports --report summary --area workshop",
       task: "Trace the SQLite demo from demo_data.py through reports.py. Show me the area and minutes fields and point out where the area is passed as a parameter. Run the workshop summary and explain the result in one sentence.",
       expected: "The workshop CSV shows 3 tasks and 120 total minutes with no database account or Python packages required.",
@@ -165,8 +184,9 @@ export const courseModules: CourseModule[] = [
     videoUrl: "https://www.youtube.com/watch?v=-iycAleSuxU",
     practice: {
       title: "Ask a question through a Streamlit app",
-      setup: "Clone the linked repository at the linked revision, open examples/streamlit-recipes and activate a Python 3.11 or later virtual environment.",
-      resource: { label: "Open the Streamlit SQL Explorer", url: `${kitRoot}/streamlit-recipes` },
+      setup: "Use Python 3.11 or later. Clone the repository and check out the revision below. Follow the README to create and activate a virtual environment for your shell.",
+      resource: { label: "Open the Streamlit SQL Explorer", url: kitUrls["streamlit-recipes"] },
+      relatedResource: { label: "Try offline retrieval with source citations", url: kitUrls["retrieval-recipes"] },
       check: "python3 -m pip install -r requirements.txt\npython3 -m streamlit run app.py",
       task: "Start the app and open the local URL. In the SQLite demo, choose Area summary, enter workshop and run the report. Find the SQL behind the answer and download the result as CSV. Compare the CSV with the table in the browser.",
       expected: "Both views show 3 workshop tasks and 120 total minutes. The query uses a placeholder for the area filter.",
@@ -193,6 +213,7 @@ export const courseModules: CourseModule[] = [
       title: "Find the limits of an MCP tool",
       setup: "Use a local clone of agent-first-nonprofit-starter with Node.js 24 or later and npm.",
       resource: { label: "Open agent-first-nonprofit-starter on GitHub", url: "https://github.com/CJIMENZ/agent-first-nonprofit-starter" },
+      relatedResource: { label: "Try the read-only workshop search MCP tool", url: kitUrls["nextjs-recipes"] },
       check: "npm ci\nnpm test",
       expected: "The tests pass. You can identify which tool creates a draft and who must approve publication.",
       task: "Read the MCP tool definitions and test/integration.test.js. Trace how the assistant could draft a new page for the fictional nonprofit. List the tool and scope it needs, then point to the test that checks whether it can publish. Do not change or publish any pages.",
@@ -204,8 +225,8 @@ export const courseModules: CourseModule[] = [
     videoUrl: "https://www.youtube.com/watch?v=Mb547EJYcyw",
     practice: {
       title: "Watch a planner revise its decision",
-      setup: "Clone the linked repository at the linked revision and open examples/agent-workroom with Python 3.10 or later.",
-      resource: { label: "Open Agent Workroom", url: `${kitRoot}/agent-workroom` },
+      setup: "Use Python 3.10 or later. Clone the repository and check out the revision below.",
+      resource: { label: "Open Agent Workroom", url: kitUrls["agent-workroom"] },
       check: "python3 -B workroom.py\npython3 -B -m unittest -v",
       task: "Run the local venue exercise. Trace round one from planner to checker to recorder, then explain what lets the recorder recommend a different venue in round two. Show me where the run stops and which check makes the recorder hold a recommendation when approval is missing.",
       expected: "The checker rejects the pavilion. The planner switches to the hall in round two and the recorder recommends it. Tests pass without a model or API key.",
@@ -217,8 +238,8 @@ export const courseModules: CourseModule[] = [
     videoUrl: "https://www.youtube.com/watch?v=I46anvcXj-8",
     practice: {
       title: "Build and preview a Next.js app",
-      setup: "Clone the linked repository at the linked revision and open examples/nextjs-recipes with Node.js 24 and npm.",
-      resource: { label: "Open the Next.js workshop catalog", url: `${kitRoot}/nextjs-recipes` },
+      setup: "Use Node.js 24 and npm. Clone the repository and check out the revision below.",
+      resource: { label: "Open the Next.js workshop catalog", url: kitUrls["nextjs-recipes"] },
       check: "npm ci\nnpm run verify\nnpm start",
       task: "Build the fictional workshop catalog, open its local production preview and filter for Sunday, Clay and tile. Open the matching workshop and trace which file provides the session data. Explain how someone could verify the same flow after deployment.",
       expected: "Verification passes. The app shows one result, Patterned tiles, and opens its Sunday 3 p.m. session details.",

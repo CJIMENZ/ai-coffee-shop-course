@@ -107,6 +107,9 @@ function LessonLab({ practice }: { practice: LessonPractice }) {
         {practice.resource && (
           <p><a href={practice.resource.url} download={practice.resource.download}>{practice.resource.label}</a></p>
         )}
+        {practice.relatedResource && (
+          <p><a href={practice.relatedResource.url}>{practice.relatedResource.label}</a></p>
+        )}
         <div className={styles.labActions}>
           <button type="button" onClick={copyPrompt}>
             <Copy size={15} aria-hidden="true" /> Copy prompt
