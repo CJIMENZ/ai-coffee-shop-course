@@ -9,11 +9,15 @@ export function renderLabs() {
     const source = resource && !resource.download
       ? `[${resource.label}](${resource.url})`
       : "[Open the course companion](public/ai-coffee-shop-course-companion.md)";
+    const links = [`[Watch ${title}](https://www.aicoffeeshop.dev/learn#${id})`, source];
+    if (practice.relatedResource) {
+      links.push(`[${practice.relatedResource.label}](${practice.relatedResource.url})`);
+    }
 
     return [
       `## Module ${number}`,
       `### ${practice.title}`,
-      `[Watch ${title}](https://www.aicoffeeshop.dev/learn#${id}) · ${source}`,
+      links.join(" · "),
       practice.setup,
       `**Copy this prompt**\n\n\`\`\`text\n${practicePrompt(practice)}\n\`\`\``,
       `**What to look for** · ${practice.expected}`,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { courseModules, courseParts } from "../lib/course-manifest.ts";
+import { courseModules, courseParts, practicePrompt } from "../lib/course-manifest.ts";
 import { courseLessons } from "../lib/course-lessons.ts";
 import { renderLabs } from "../scripts/update-labs.mjs";
 
@@ -50,7 +50,7 @@ test("all videos have complete practice exercises and runnable GitHub labs link 
       assert.ok(practice[field].trim(), `${id} needs ${field}`);
     }
     if (practice.check) {
-      assert.match(practice.resource?.url, /^https:\/\/github\.com\/CJIMENZ\/[\w-]+(?:\/tree\/[a-f0-9]{40}\/examples\/[\w-]+)?$/, id);
+      assert.match(practice.resource?.url, /^https:\/\/github\.com\/CJIMENZ\/[\w-]+(?:\/tree\/[a-f0-9]{40})?$/, id);
     }
     if (practice.resource?.download) {
       assert.ok(existsSync(new URL(`../public${practice.resource.url}`, import.meta.url)), id);
@@ -65,5 +65,47 @@ test("the GitHub exercise guide matches the course and has stable module anchors
     assert.ok(guide.includes(`\n## Module ${number}\n`));
     assert.ok(guide.includes(`https://www.aicoffeeshop.dev/learn#module-${number})`));
     assert.ok(guide.includes(`work-with-me/?from=m${number})`));
+  }
+});
+
+test("starter kits are pinned in all matching labs and runnable prompts check out the pin", () => {
+  const expected = {
+    "01": ["retrieval-recipes"],
+    "02": ["python-recipes"],
+    "07": ["streamlit-recipes"],
+    "08": ["streamlit-recipes", "retrieval-recipes"],
+    "10": ["nextjs-recipes"],
+    "11": ["agent-workroom"],
+    "12": ["nextjs-recipes"],
+  };
+  const starterKits = new Set(Object.values(expected).flat());
+  const pins = new Map();
+  const guide = renderLabs();
+
+  for (const { id, number, practice } of courseModules) {
+    const matchingKits = expected[number] ?? [];
+    const section = guide.split(`\n## Module ${number}\n`)[1].split("\n## Module ")[0];
+    const foundKits = [];
+    for (const resource of [practice.resource, practice.relatedResource]) {
+      if (!resource) continue;
+      const kit = /^https:\/\/github\.com\/CJIMENZ\/([\w-]+)/.exec(resource.url)?.[1];
+      if (!starterKits.has(kit)) continue;
+
+      const source = `https://github.com/CJIMENZ/${kit}`;
+      const pin = resource.url.slice(`${source}/tree/`.length);
+      assert.match(pin, /^[0-9a-f]{40}$/, id);
+      assert.equal(resource.url, `${source}/tree/${pin}`, id);
+      assert.ok(section.includes(`(${resource.url})`), id);
+      assert.equal(pin, pins.get(kit) ?? pin, id);
+      pins.set(kit, pin);
+      foundKits.push(kit);
+
+      if (resource === practice.resource && practice.check) {
+        const checkout = `git clone ${source}.git\ncd ${kit}\ngit checkout --detach ${pin}`;
+        assert.ok(practicePrompt(practice).includes(checkout), id);
+        assert.ok(section.includes(checkout), id);
+      }
+    }
+    assert.deepEqual(foundKits, matchingKits, id);
   }
 });
