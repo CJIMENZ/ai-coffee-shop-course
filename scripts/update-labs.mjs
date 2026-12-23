@@ -4,12 +4,12 @@ import { courseModules, lessonHelpUrl, practicePrompt, projectStartUrl } from ".
 
 export function renderLabs() {
   const contents = courseModules.map(({ number, title }) => `- [${number} · ${title}](#module-${number})`);
-  const sections = courseModules.map(({ number, title, id, practice }) => {
+  const sections = courseModules.map(({ number, title, videoUrl, practice }) => {
     const resource = practice.resource;
     const source = resource && !resource.download
       ? `[${resource.label}](${resource.url})`
       : "[Open the course companion](public/ai-coffee-shop-course-companion.md)";
-    const links = [`[Watch ${title}](https://www.aicoffeeshop.dev/learn#${id})`, source];
+    const links = [`[Watch ${title}](${videoUrl})`, source];
     if (practice.relatedResource) {
       links.push(`[${practice.relatedResource.label}](${practice.relatedResource.url})`);
     }
