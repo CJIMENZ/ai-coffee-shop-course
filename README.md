@@ -4,7 +4,7 @@ A practical course by [Christian Jimenez-Escorcia](https://github.com/CJIMENZ) f
 
 Each module includes a video, written material and a hands-on exercise. Expand **Try it next** below any video for a prompt you can copy, an expected result and a variation. You can also [read all 14 practice exercises](labs.md) here on GitHub.
 
-This standalone edition embeds the original public YouTube lessons. The [live course](https://www.aicoffeeshop.dev/learn) uses the newer films for the same 14 modules. The watch links in the exercise guide go to the live edition.
+Each lesson embeds a short public film from [the YouTube playlist](https://www.youtube.com/playlist?list=PLN2L6NfMTYRQ). The [live AI Coffee Shop](https://www.aicoffeeshop.dev/) is a newer, game-like course built around five ideas.
 
 ## Run locally
 

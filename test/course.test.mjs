@@ -61,9 +61,9 @@ test("all videos have complete practice exercises and runnable GitHub labs link 
 test("the GitHub exercise guide matches the course and has stable module anchors", () => {
   const guide = readFileSync(new URL("../labs.md", import.meta.url), "utf8");
   assert.equal(guide, renderLabs());
-  for (const { number } of courseModules) {
+  for (const { number, title, videoUrl } of courseModules) {
     assert.ok(guide.includes(`\n## Module ${number}\n`));
-    assert.ok(guide.includes(`https://www.aicoffeeshop.dev/learn#module-${number})`));
+    assert.ok(guide.includes(`[Watch ${title}](${videoUrl})`));
     assert.ok(guide.includes(`work-with-me/?from=m${number})`));
   }
 });
