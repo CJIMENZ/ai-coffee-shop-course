@@ -9,7 +9,7 @@ export function renderLabs() {
     const source = resource && !resource.download
       ? `[${resource.label}](${resource.url})`
       : "[Open the course companion](public/ai-coffee-shop-course-companion.md)";
-    const links = [`[Watch ${title}](${videoUrl})`, source];
+    const links = videoUrl ? [`[Watch ${title}](${videoUrl})`, source] : [source];
     if (practice.relatedResource) {
       links.push(`[${practice.relatedResource.label}](${practice.relatedResource.url})`);
     }
@@ -28,7 +28,7 @@ export function renderLabs() {
 
   return [
     "# AI Coffee Shop practice exercises",
-    `Pick the exercise that matches your video. Each one has a prompt, a result you can check and a variation to try. [Explore more projects](${projectStartUrl})`,
+    `Pick the exercise that matches your lesson. Each one has a prompt, a result you can check and a variation to try. [Explore more projects](${projectStartUrl})`,
     contents.join("\n"),
     ...sections,
   ].join("\n\n") + "\n";
