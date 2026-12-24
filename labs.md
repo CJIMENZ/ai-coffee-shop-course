@@ -1,6 +1,6 @@
 # AI Coffee Shop practice exercises
 
-Pick the exercise that matches your video. Each one has a prompt, a result you can check and a variation to try. [Explore more projects](https://cjimenz.github.io/CJIMENZ/start/)
+Pick the exercise that matches your lesson. Each one has a prompt, a result you can check and a variation to try. [Explore more projects](https://cjimenz.github.io/CJIMENZ/start/)
 
 - [00 · The Method](#module-00)
 - [01 · What Is AI & How Does It Actually Work](#module-01)
@@ -21,7 +21,7 @@ Pick the exercise that matches your video. Each one has a prompt, a result you c
 
 ### Make a plan you can start today
 
-[Watch The Method](https://www.youtube.com/watch?v=m5wZxmerRSA) · [Open the course companion](public/ai-coffee-shop-course-companion.md)
+[Open the course companion](public/ai-coffee-shop-course-companion.md)
 
 Attach the course companion in a chat. Use voice if you prefer.
 
@@ -41,7 +41,7 @@ Use the attached course companion to coach me. Ask one question at a time about 
 
 ### See how context changes an answer
 
-[Watch What Is AI & How Does It Actually Work](https://www.youtube.com/watch?v=tFtuBvYtMOk) · [Try the offline retrieval recipe](https://github.com/CJIMENZ/retrieval-recipes/tree/206cdc948eb738201c19635d701ed2f25f4daad6)
+[Try the offline retrieval recipe](https://github.com/CJIMENZ/retrieval-recipes/tree/206cdc948eb738201c19635d701ed2f25f4daad6)
 
 Open a new chat. The prompt includes a fictional note you can check yourself.
 
@@ -61,7 +61,7 @@ A workshop note reads: ‘The lanterns go in the blue locker beside the east gat
 
 ### Check your Python workbench
 
-[Watch Set Up Your Toolkit](https://www.youtube.com/watch?v=H9IYTGSrSHc) · [Try a small Python project next](https://github.com/CJIMENZ/python-recipes/tree/1e582dc13a37299af10d682310303a4b8488b43a)
+[Try a small Python project next](https://github.com/CJIMENZ/python-recipes/tree/1e582dc13a37299af10d682310303a4b8488b43a)
 
 Use a coding assistant in a new folder with Python and Git installed.
 
@@ -81,7 +81,7 @@ Help me set up this practice folder for my operating system. Create and activate
 
 ### Turn a vague ask into a checkable result
 
-[Watch Talking to Claude](https://www.youtube.com/watch?v=WNxyMdOdngg) · [Open the course companion](public/ai-coffee-shop-course-companion.md)
+[Open the course companion](public/ai-coffee-shop-course-companion.md)
 
 In chat, start with ‘Summarize my workshop tasks.’ Then paste the fuller request.
 
@@ -101,7 +101,7 @@ I need a two-line handoff for a workshop volunteer. My list is: check lights (do
 
 ### Carry a short briefing into a fresh chat
 
-[Watch Memory: Making Claude Remember](https://www.youtube.com/watch?v=RJxZZ1aLeFU) · [Open the course companion](public/ai-coffee-shop-course-companion.md)
+[Open the course companion](public/ai-coffee-shop-course-companion.md)
 
 Use two new chats and a local text file. Start with the fictional details in the prompt.
 
@@ -121,7 +121,7 @@ Draft a three-line project briefing I can save. I write volunteer handoffs, I pr
 
 ### Retell a story in 18 seconds
 
-[Watch Skills: Teaching Claude Your Workflows](https://www.youtube.com/watch?v=9SR3Z7KliNg) · [Open skills-shelf on GitHub](https://github.com/CJIMENZ/skills-shelf)
+[Open skills-shelf on GitHub](https://github.com/CJIMENZ/skills-shelf)
 
 Use a local clone of skills-shelf with Python 3.8 or later.
 
@@ -147,7 +147,7 @@ python3 tests/check_examples.py
 
 ### Review a Git diff before committing
 
-[Watch Git & GitHub](https://www.youtube.com/watch?v=GntOwEtZWPA) · [Open codezilla-workflow-core on GitHub](https://github.com/CJIMENZ/codezilla-workflow-core)
+[Open codezilla-workflow-core on GitHub](https://github.com/CJIMENZ/codezilla-workflow-core)
 
 Use a local clone of codezilla-workflow-core with Git, Node.js 22 or later and npm.
 
@@ -174,7 +174,7 @@ npm run verify
 
 ### Query a local practice database
 
-[Watch Connecting to Your Data](https://www.youtube.com/watch?v=vYUG0NZaxeU) · [Open the SQL Explorer recipe](https://github.com/CJIMENZ/streamlit-recipes/tree/148fb32194f096d68dd9ddaeb5ca272db81a24ff)
+[Open the SQL Explorer recipe](https://github.com/CJIMENZ/streamlit-recipes/tree/148fb32194f096d68dd9ddaeb5ca272db81a24ff)
 
 Use Python 3.10 or later. Clone the repository and check out the revision below.
 
@@ -204,7 +204,7 @@ Trace the SQLite demo from demo_data.py through reports.py. Show me the area and
 
 ### Ask a question through a Streamlit app
 
-[Watch Talking to Your Data](https://www.youtube.com/watch?v=iVhyhnoWv_c) · [Open the Streamlit SQL Explorer](https://github.com/CJIMENZ/streamlit-recipes/tree/148fb32194f096d68dd9ddaeb5ca272db81a24ff) · [Try offline retrieval with source citations](https://github.com/CJIMENZ/retrieval-recipes/tree/206cdc948eb738201c19635d701ed2f25f4daad6)
+[Open the Streamlit SQL Explorer](https://github.com/CJIMENZ/streamlit-recipes/tree/148fb32194f096d68dd9ddaeb5ca272db81a24ff) · [Try offline retrieval with source citations](https://github.com/CJIMENZ/retrieval-recipes/tree/206cdc948eb738201c19635d701ed2f25f4daad6)
 
 Use Python 3.11 or later. Clone the repository and check out the revision below. Follow the README to create and activate a virtual environment for your shell.
 
@@ -235,7 +235,7 @@ Start the app and open the local URL. In the SQLite demo, choose Area summary, e
 
 ### Trace a chat request without an API key
 
-[Watch APIs, Tokens, OAuth & JWT](https://www.youtube.com/watch?v=gGIV6tL3c0o) · [Open ollama-local-workflows on GitHub](https://github.com/CJIMENZ/ollama-local-workflows)
+[Open ollama-local-workflows on GitHub](https://github.com/CJIMENZ/ollama-local-workflows)
 
 Use a local clone of ollama-local-workflows with Python 3.10 or later.
 
@@ -261,7 +261,7 @@ python3 -m unittest -v
 
 ### Find the limits of an MCP tool
 
-[Watch MCP: Giving Claude Hands](https://www.youtube.com/watch?v=iMTGavxYciw) · [Open agent-first-nonprofit-starter on GitHub](https://github.com/CJIMENZ/agent-first-nonprofit-starter) · [Try the read-only workshop search MCP tool](https://github.com/CJIMENZ/nextjs-recipes/tree/9958ea58c3ddc568837874c56389247b8866f7d0)
+[Open agent-first-nonprofit-starter on GitHub](https://github.com/CJIMENZ/agent-first-nonprofit-starter) · [Try the read-only workshop search MCP tool](https://github.com/CJIMENZ/nextjs-recipes/tree/9958ea58c3ddc568837874c56389247b8866f7d0)
 
 Use a local clone of agent-first-nonprofit-starter with Node.js 24 or later and npm.
 
@@ -288,7 +288,7 @@ npm test
 
 ### Watch a planner revise its decision
 
-[Watch Building Bots & Agents](https://www.youtube.com/watch?v=GGk2cpd8c8A) · [Open Agent Workroom](https://github.com/CJIMENZ/agent-workroom/tree/eb7dff30beea2189d247d670fe683a4ebad881e1)
+[Open Agent Workroom](https://github.com/CJIMENZ/agent-workroom/tree/eb7dff30beea2189d247d670fe683a4ebad881e1)
 
 Use Python 3.10 or later. Clone the repository and check out the revision below.
 
@@ -319,7 +319,7 @@ Run the local venue exercise. Trace round one from planner to checker to recorde
 
 ### Build and preview a Next.js app
 
-[Watch Build & Ship a Web App](https://www.youtube.com/watch?v=GpgEE7GDmdE) · [Open the Next.js workshop catalog](https://github.com/CJIMENZ/nextjs-recipes/tree/9958ea58c3ddc568837874c56389247b8866f7d0)
+[Open the Next.js workshop catalog](https://github.com/CJIMENZ/nextjs-recipes/tree/9958ea58c3ddc568837874c56389247b8866f7d0)
 
 Use Node.js 24 and npm. Clone the repository and check out the revision below.
 
@@ -351,7 +351,7 @@ Build the fictional workshop catalog, open its local production preview and filt
 
 ### Choose a capstone and run its first check
 
-[Watch Your Path Forward](https://www.youtube.com/watch?v=7hs-sgzRSkQ) · [Open the course companion](public/ai-coffee-shop-course-companion.md)
+[Open the course companion](public/ai-coffee-shop-course-companion.md)
 
 Reopen a practice folder from an earlier lesson, or use the course companion to choose one.
 

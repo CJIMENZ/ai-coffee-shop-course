@@ -35,13 +35,14 @@ test("local lesson images and downloads ship with the app", () => {
   }
 });
 
-test("all modules link to distinct YouTube lessons", () => {
+test("every lesson video is a distinct YouTube link", () => {
   const videos = new Set();
-  for (const { id, videoUrl } of courseModules) {
+  const filmed = courseModules.filter(({ videoUrl }) => videoUrl);
+  for (const { id, videoUrl } of filmed) {
     assert.match(videoUrl, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/, id);
     videos.add(videoUrl);
   }
-  assert.equal(videos.size, courseModules.length);
+  assert.equal(videos.size, filmed.length);
 });
 
 test("all videos have complete practice exercises and runnable GitHub labs link to their repos", () => {
@@ -63,7 +64,7 @@ test("the GitHub exercise guide matches the course and has stable module anchors
   assert.equal(guide, renderLabs());
   for (const { number, title, videoUrl } of courseModules) {
     assert.ok(guide.includes(`\n## Module ${number}\n`));
-    assert.ok(guide.includes(`[Watch ${title}](${videoUrl})`));
+    assert.equal(guide.includes(`[Watch ${title}]`), Boolean(videoUrl));
     assert.ok(guide.includes(`work-with-me/?from=m${number})`));
   }
 });

@@ -79,7 +79,7 @@ function VideoStage({ module }: { module: CourseModule }) {
     );
   }
 
-  return null;
+  return <p className={styles.lessonMeta}>A new video for this lesson is being made.</p>;
 }
 
 function LessonLab({ practice }: { practice: LessonPractice }) {

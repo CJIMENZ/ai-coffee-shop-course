@@ -83,8 +83,6 @@ const module = (
 
 export const courseModules: CourseModule[] = [
   module("00", "The Method", "The Method", "Foundations", "Learn the core loop: ask, do, save, automate, and ask again. Start with conversation before worrying about code.", {
-    durationLabel: "1:39",
-    videoUrl: "https://www.youtube.com/watch?v=m5wZxmerRSA",
     practice: {
       title: "Make a plan you can start today",
       setup: "Attach the course companion in a chat. Use voice if you prefer.",
@@ -95,8 +93,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("01", "What Is AI & How Does It Actually Work", "What Is AI?", "Foundations", "Build a useful mental model for LLMs, tokens, context windows, hallucinations, models, chatbots, and agents.", {
-    durationLabel: "1:46",
-    videoUrl: "https://www.youtube.com/watch?v=tFtuBvYtMOk",
     practice: {
       title: "See how context changes an answer",
       setup: "Open a new chat. The prompt includes a fictional note you can check yourself.",
@@ -107,8 +103,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("02", "Set Up Your Toolkit", "Your Toolkit", "Foundations", "Get the small set of tools you need to learn by building instead of collecting random AI courses.", {
-    durationLabel: "1:47",
-    videoUrl: "https://www.youtube.com/watch?v=H9IYTGSrSHc",
     practice: {
       title: "Check your Python workbench",
       setup: "Use a coding assistant in a new folder with Python and Git installed.",
@@ -119,8 +113,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("03", "Talking to Claude", "Talking to AI", "Foundations", "Give AI better context, ask better questions, iterate in conversation, and turn errors into part of the curriculum.", {
-    durationLabel: "1:46",
-    videoUrl: "https://www.youtube.com/watch?v=WNxyMdOdngg",
     practice: {
       title: "Turn a vague ask into a checkable result",
       setup: "In chat, start with ‘Summarize my workshop tasks.’ Then paste the fuller request.",
@@ -130,8 +122,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("04", "Memory: Making Claude Remember", "Memory", "Superpowers", "Move stable context out of one-off chats so your AI work compounds instead of restarting from zero.", {
-    durationLabel: "1:47",
-    videoUrl: "https://www.youtube.com/watch?v=RJxZZ1aLeFU",
     practice: {
       title: "Carry a short briefing into a fresh chat",
       setup: "Use two new chats and a local text file. Start with the fictional details in the prompt.",
@@ -141,8 +131,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("05", "Skills: Teaching Claude Your Workflows", "Skills", "Superpowers", "Package repeatable instructions and workflows so useful work becomes reusable instead of re-prompted.", {
-    durationLabel: "1:50",
-    videoUrl: "https://www.youtube.com/watch?v=9SR3Z7KliNg",
     practice: {
       title: "Retell a story in 18 seconds",
       setup: "Use a local clone of skills-shelf with Python 3.8 or later.",
@@ -154,8 +142,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("06", "Git & GitHub", "Git & GitHub", "Connect to the Real World", "Learn the minimum Git mental model needed to build safely with AI: repos, branches, commits, diffs, and pull requests.", {
-    durationLabel: "1:27",
-    videoUrl: "https://www.youtube.com/watch?v=GntOwEtZWPA",
     practice: {
       title: "Review a Git diff before committing",
       setup: "Use a local clone of codezilla-workflow-core with Git, Node.js 22 or later and npm.",
@@ -167,8 +153,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("07", "Connecting to Your Data", "Connect Your Data", "Connect to the Real World", "Connect AI-assisted projects to databases and real information without losing sight of permissions and safety.", {
-    durationLabel: "1:28",
-    videoUrl: "https://www.youtube.com/watch?v=vYUG0NZaxeU",
     practice: {
       title: "Query a local practice database",
       setup: "Use Python 3.10 or later. Clone the repository and check out the revision below.",
@@ -180,8 +164,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("08", "Talking to Your Data", "Talk to Your Data", "Connect to the Real World", "Turn schemas and data into useful questions, explanations, summaries, and decisions instead of raw queries.", {
-    durationLabel: "1:24",
-    videoUrl: "https://www.youtube.com/watch?v=iVhyhnoWv_c",
     practice: {
       title: "Ask a question through a Streamlit app",
       setup: "Use Python 3.11 or later. Clone the repository and check out the revision below. Follow the README to create and activate a virtual environment for your shell.",
@@ -194,8 +176,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("09", "APIs, Tokens, OAuth & JWT", "APIs & Auth", "Connect to the Real World", "Understand how applications talk, how identity moves between systems, and what API keys, OAuth, tokens, and JWTs actually do.", {
-    durationLabel: "1:41",
-    videoUrl: "https://www.youtube.com/watch?v=gGIV6tL3c0o",
     practice: {
       title: "Trace a chat request without an API key",
       setup: "Use a local clone of ollama-local-workflows with Python 3.10 or later.",
@@ -207,8 +187,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("10", "MCP: Giving Claude Hands", "MCP", "Build", "Move from an AI that can explain work to one that can safely use governed tools and connected systems.", {
-    durationLabel: "1:39",
-    videoUrl: "https://www.youtube.com/watch?v=iMTGavxYciw",
     practice: {
       title: "Find the limits of an MCP tool",
       setup: "Use a local clone of agent-first-nonprofit-starter with Node.js 24 or later and npm.",
@@ -221,8 +199,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("11", "Building Bots & Agents", "Bots & Agents", "Build", "Learn when a chatbot is enough, when you need tools, and when a goal-directed agent is the right abstraction.", {
-    durationLabel: "1:39",
-    videoUrl: "https://www.youtube.com/watch?v=GGk2cpd8c8A",
     practice: {
       title: "Watch a planner revise its decision",
       setup: "Use Python 3.10 or later. Clone the repository and check out the revision below.",
@@ -234,8 +210,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("12", "Build & Ship a Web App", "Ship a Web App", "Build", "Put the pieces together in a real web application and learn the path from local idea to something other people can use.", {
-    durationLabel: "1:41",
-    videoUrl: "https://www.youtube.com/watch?v=GpgEE7GDmdE",
     practice: {
       title: "Build and preview a Next.js app",
       setup: "Use Node.js 24 and npm. Clone the repository and check out the revision below.",
@@ -247,8 +221,6 @@ export const courseModules: CourseModule[] = [
     },
   }),
   module("13", "Your Path Forward", "Your Path Forward", "Build", "Choose what to build next, keep the learning loop alive, and turn AI from a novelty into a durable capability.", {
-    durationLabel: "1:45",
-    videoUrl: "https://www.youtube.com/watch?v=7hs-sgzRSkQ",
     practice: {
       title: "Choose a capstone and run its first check",
       setup: "Reopen a practice folder from an earlier lesson, or use the course companion to choose one.",
